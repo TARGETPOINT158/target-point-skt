@@ -1,89 +1,93 @@
 
 // TARGET POINT | SKT
+const SUPABASE_URL = "https://baklysdiwclrcintprqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KJiFyNrzyw7GG_wweEK8EA_rYOWw-2D";
+
+const { createClient } = window.supabase;
+const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 document.addEventListener("DOMContentLoaded", function () {
-
-  const menuBtn = document.getElementById("menuBtn");
   const loginBtn = document.getElementById("loginBtn");
   const signupBtn = document.getElementById("signupBtn");
-
   const emailInput = document.getElementById("email");
   const passwordInput = document.getElementById("password");
   const message = document.getElementById("message");
 
-  // Mobile menu
-  if (menuBtn) {
-    menuBtn.addEventListener("click", function () {
-      const nav = document.querySelector(".nav");
-
-      if (nav) {
-        nav.classList.toggle("active");
-      }
-    });
-  }
-
-  // Show messages
-  function showMessage(text, color) {
+  function showMessage(text, color = "#d6ad55") {
     if (message) {
       message.textContent = text;
       message.style.color = color;
     }
   }
 
-  // Validate form
-  function validateForm() {
-    const email = emailInput?.value.trim();
-    const password = passwordInput?.value;
+  function getInputs() {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
 
     if (!email || !password) {
-      showMessage("تکایە هەموو خانەکان پڕ بکەرەوە.", "#ff6464");
-      return false;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showMessage("ئیمەیڵەکەت دروست نییە.", "#ff6464");
-      return false;
+      showMessage("تکایە ئیمەیڵ و وشەی نهێنی بنووسە.", "#ff6464");
+      return null;
     }
 
     if (password.length < 8) {
       showMessage("وشەی نهێنی دەبێت لانیکەم ٨ پیت بێت.", "#ff6464");
-      return false;
+      return null;
     }
 
-    return true;
+    return { email, password };
   }
 
-  // Login
-  if (loginBtn) {
-    loginBtn.addEventListener("click", function () {
-      if (!validateForm()) return;
+  signupBtn.addEventListener("click", async function () {
+    const values = getInputs();
+    if (!values) return;
 
-      showMessage(
-        "سیستەمی چوونەژوورەوە هێشتا پەیوەندی بە سێرڤەرەوە نییە.",
-        "#d6ad55"
-      );
+    signupBtn.disabled = true;
+    showMessage("تکایە چاوەڕێ بکە...");
+
+    const { error } = await supabaseClient.auth.signUp({
+      email: values.email,
+      password: values.password,
+      options: {
+        emailRedirectTo:
+          "https://targetpoint158.github.io/target-point-skt/"
+      }
     });
-  }
 
-  // Sign up
-  if (signupBtn) {
-    signupBtn.addEventListener("click", function () {
-      if (!validateForm()) return;
+    signupBtn.disabled = false;
 
+    if (error) {
+      showMessage("هەڵە: " + error.message, "#ff6464");
+    } else {
       showMessage(
-        "تۆمارکردن هێشتا چالاک نەکراوە. پێویستی بە سیستەمی ئەکاونتە.",
-        "#d6ad55"
+        "تۆمارکردنت سەرکەوتوو بوو. تکایە ئیمەیڵەکەت بپشکنە و پشتڕاستی بکەرەوە."
       );
-    });
-  }
-
-  // Clear message when typing
-  [emailInput, passwordInput].forEach(function (input) {
-    if (input) {
-      input.addEventListener("input", function () {
-        showMessage("", "");
-      });
     }
   });
 
+  loginBtn.addEventListener("click", async function () {
+    const values = getInputs();
+    if (!values) return;
+
+    loginBtn.disabled = true;
+    showMessage("چوونەژوورەوە...");
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: values.email,
+      password: values.password
+    });
+
+    loginBtn.disabled = false;
+
+    if (error) {
+      showMessage("هەڵە: " + error.message, "#ff6464");
+    } else {
+      showMessage("بەخێربێیت بۆ TARGET POINT!");
+    }
+  });
+
+  supabaseClient.auth.getSession().then(({ data }) => {
+    if (data.session) {
+      showMessage("بەخێربێیت بۆ TARGET POINT!");
+    }
+  });
 });

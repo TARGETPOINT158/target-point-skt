@@ -1,70 +1,394 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ckb" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101010">
-    <title>TARGET POINT | SKT</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="TARGET POIN (SKT) ـ پلاتفۆرمی فێربوون و شیکردنەوەی بازاڕی دراو.">
+<title>TARGET POIN (SKT) | پلاتفۆرمی فێربوونی بازرگانی</title>
+<style>
+:root{--bg:#080d16;--panel:#101b2a;--line:#263448;--text:#f0f4fb;--muted:#a4b1c3;--gold:#e8b85c;--cyan:#54d4cc;--green:#42d6a2;--red:#ff7185}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1a3048 0,transparent 38%),#080d16;color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1140px,calc(100% - 36px));margin:auto}
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent)}
+header{position:sticky;top:0;z-index:100;background:#080d16ef;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff18}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900}
+.logo{width:43px;height:43px;border:1px solid #e8b85c88;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;background:#142235}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.links{display:flex;gap:24px;color:#c0cad8;font-size:13px}
+.links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#f0c978,#c9953d);color:#111722;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:13px;cursor:pointer}
+.btn.alt{background:#ffffff08;border:1px solid var(--line);color:var(--text)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:20px;cursor:pointer}
+.hero{padding:75px 0 55px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
+.eyebrow{display:inline-block;border:1px solid #e8b85c55;background:#e8b85c10;border-radius:30px;padding:5px 13px;color:var(--gold);font-size:11px}
+h1{font-size:clamp(36px,5vw,62px);line-height:1.35;margin:18px 0}
+h1 span{display:block;color:var(--gold);direction:ltr;text-align:right;font-size:.83em;letter-spacing:1px}
+.hero p{color:var(--muted);font-size:15px;max-width:580px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.checks{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:24px}
+.checks span:before{content:"✓";color:var(--green);margin-left:6px}
+.visual{border:1px solid #607b9b55;border-radius:25px;background:linear-gradient(145deg,#17283d,#0b1320);padding:20px;box-shadow:0 20px 60px #0006}
+.visual-top,.visual-bottom{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.visual-top b{color:var(--green)}
+.chart{height:220px;margin:15px 0}
+.chart svg{width:100%;height:100%}
+.visual-bottom{border-top:1px solid var(--line);padding-top:13px}
+.visual-bottom strong{display:block;color:var(--text);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 auto 65px}
+.stat{background:#ffffff07;border:1px solid var(--line);border-radius:14px;padding:15px;text-align:center}
+.stat b{display:block;color:var(--gold);font-size:22px}
+.stat span{font-size:11px;color:var(--muted)}
+section{padding:65px 0}
+.head{text-align:center;max-width:670px;margin:0 auto 35px}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:1px}
+.head h2{font-size:clamp(26px,3.5vw,38px);margin:7px 0}
+.head p{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#142236,#0c1420);border:1px solid var(--line);border-radius:18px;padding:23px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#e8b85c77}
+.ico{width:43px;height:43px;border-radius:13px;background:#e8b85c16;color:var(--gold);display:grid;place-items:center;font-size:21px;margin-bottom:14px}
+.card h3{margin:0 0 7px;font-size:17px}
+.card p{color:var(--muted);font-size:12px;margin:0}
+.market{background:#0d1725}
+.table{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#09121e}
+.row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;padding:13px 18px;border-bottom:1px solid var(--line);font-size:12px;align-items:center}
+.row:last-child{border:0}
+.row.heading{color:var(--muted);background:#ffffff07;font-size:11px}
+.ltr{direction:ltr;text-align:right;unicode-bidi:embed}
+.up{color:var(--green)}
+.down{color:var(--red)}
+.note{text-align:center;color:#8292a8;font-size:10px;margin-top:10px}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.method h2{font-size:34px;line-height:1.5}
+.method p{color:var(--muted);font-size:13px}
+.methodbox{background:linear-gradient(145deg,#14253a,#0b1420);border:1px solid var(--line);border-radius:22px;padding:25px}
+.steps{display:grid;gap:15px;margin-top:17px}
+.step{display:flex;gap:13px}
+.num{flex:0 0 31px;height:31px;border-radius:9px;background:#54d4cc18;color:var(--cyan);display:grid;place-items:center;font-weight:bold}
+.step b{display:block;font-size:13px}
+.step small{color:var(--muted);font-size:11px}
+.auth-section{background:#0d1725}
+.auth-card{max-width:520px;margin:auto;background:linear-gradient(145deg,#142236,#0c1420);border:1px solid var(--line);border-radius:20px;padding:28px}
+.auth-card h3{text-align:center;color:var(--gold);margin:0 0 8px}
+.auth-card>p{text-align:center;color:var(--muted);font-size:12px;margin:0 0 20px}
+.auth-card input{display:block;width:100%;padding:14px;margin:12px 0;background:#080d16;border:1px solid var(--line);border-radius:10px;color:white;font-size:14px;outline:none}
+.auth-card input:focus{border-color:var(--gold)}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.auth-actions button{width:100%}
+.auth-message{text-align:center;font-size:12px;margin-top:15px;overflow-wrap:anywhere}
+.auth-status{text-align:center;color:var(--cyan);font-size:12px;margin-top:12px}
+#logoutBtn{display:none;margin:12px auto 0}
+.contact{border:1px solid #e8b85c66;border-radius:23px;padding:38px;background:radial-gradient(ellipse at 85% 0%,#e8b85c20,transparent 50%),#132237;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.contact h2{margin:0;font-size:28px}
+.contact p{margin:5px 0 0;color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:11px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.disclaimer{border-top:1px solid var(--line);padding-top:15px;margin-top:18px;font-size:10px}
+@media(max-width:820px){
+.links{display:none;position:absolute;top:76px;right:0;left:0;background:#0b1420;padding:18px;flex-direction:column;border-bottom:1px solid var(--line)}
+.links.open{display:flex}
+.menu{display:block}
+.nav>.btn{display:none}
+.hero{grid-template-columns:1fr;padding-top:48px}
+.cards{grid-template-columns:1fr 1fr}
+.method{grid-template-columns:1fr}
+.contact{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:540px){
+.wrap{width:calc(100% - 28px)}
+.stats{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:1fr}
+.hero{gap:28px}
+h1{font-size:39px}
+.chart{height:175px}
+.row{padding:11px 8px;font-size:10px;grid-template-columns:1.15fr 1fr 1fr 1fr}
+.contact{padding:25px}
+.contact h2{font-size:23px}
+section{padding:50px 0}
+.auth-card{padding:20px}
+.auth-actions{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
+<div class="topline"></div>
 
-    <header class="header">
-        <div class="logo">TARGET <span>POINT</span></div>
-        <button id="menuBtn" type="button" aria-label="مێنیو">☰</button>
-    </header>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#home"><div class="logo">SKT</div><div>TARGET POIN<small>فێربوون • شیکردنەوە • ستراتیژی</small></div></a>
+<nav class="links" id="links">
+<a href="#home">سەرەتا</a>
+<a href="#services">خزمەتگوزارییەکان</a>
+<a href="#markets">چاودێری بازاڕ</a>
+<a href="#method">ڕێگای فێربوون</a>
+<a href="#account">هەژمار</a>
+<a href="#contact">پەیوەندی</a>
+</nav>
+<a class="btn" href="#contact">پەیوەندیمان پێوە بکە</a>
+<button class="menu" id="menu" type="button" aria-label="مێنیو">☰</button>
+</div>
+</header>
 
-    <nav id="navMenu" class="nav-menu">
-        <a href="#top">پەڕەی سەرەکی</a>
-        <a href="#features">فێرکاری و شیکردنەوە</a>
-        <a href="#login">چوونەژوورەوە</a>
-    </nav>
+<main>
+<section class="wrap hero" id="home">
+<div>
+<div class="eyebrow">پلاتفۆرمی فێربوون و شیکردنەوەی بازاڕ</div>
+<h1>بازاڕەکان بە <span>TARGET POIN</span> بناسە</h1>
+<p>لە بنەڕەتەوە تا ئاستی پێشکەوتوو، فێری بازاڕی دراو ببە؛ چۆنیەتی خوێندنەوەی هێڵکاریی نرخ، ناسینی جووڵەی بازاڕ، پاراستنی سەرمایە و بڕیاردانی بەئاگایی فێربە.</p>
+<div class="actions"><a class="btn" href="#services">خزمەتگوزارییەکان ببینە ←</a><a class="btn alt" href="#method">ڕێگای فێربوون</a></div>
+<div class="checks"><span>فێربوونی پلەبەپلە</span><span>پاراستنی سەرمایە</span><span>شیکردنەوەی ڕێکخراو</span></div>
+</div>
+<div class="visual">
+<div class="visual-top"><span>نموونەی هێڵکاریی جووڵەی نرخ</span><b>● تەنها بۆ پیشاندان</b></div>
+<div class="chart"><svg viewBox="0 0 520 220" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8b85c" stop-opacity=".3"/><stop offset="1" stop-color="#e8b85c" stop-opacity="0"/></linearGradient></defs><path d="M0 35H520M0 80H520M0 125H520M0 170H520M0 215H520" stroke="#ffffff18" fill="none"/><path d="M0 180L25 165 50 174 75 138 100 151 125 115 150 132 175 105 200 118 225 82 250 96 275 62 300 78 325 54 350 69 375 38 400 55 425 27 450 45 475 18 500 30 520 12V220H0Z" fill="url(#fill)"/><path d="M0 180L25 165 50 174 75 138 100 151 125 115 150 132 175 105 200 118 225 82 250 96 275 62 300 78 325 54 350 69 375 38 400 55 425 27 450 45 475 18 500 30 520 12" fill="none" stroke="#e8b85c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+<div class="visual-bottom"><div><strong>خوێندنەوەی هێڵکاری</strong>ناسینی ئاراستە</div><div><strong>پاراستنی سەرمایە</strong>کۆنترۆڵی مەترسی</div><div><strong>پلانی مامەڵە</strong>بڕیاری هۆشیارانە</div></div>
+</div>
+</section>
 
-    <main>
+<div class="wrap stats">
+<div class="stat"><b>١</b><span>فێربوونی بنەماکان</span></div>
+<div class="stat"><b>٢</b><span>شیکردنەوەی بازاڕ</span></div>
+<div class="stat"><b>٣</b><span>پلاندانانی مامەڵە</span></div>
+<div class="stat"><b>٤</b><span>کۆنترۆڵی مەترسی</span></div>
+</div>
 
-        <section id="top" class="hero">
-            <h1>TARGET POINT</h1>
-            <h2>پلاتفۆرمی فێربوون و شیکردنەوەی بازاڕ</h2>
-            <p>ڕێگایەکی نوێ بۆ فێربوونی بازاڕە داراییەکان</p>
-            <a href="#login" class="gold-btn">دەستپێبکە</a>
-        </section>
+<section id="services">
+<div class="wrap">
+<div class="head"><div class="kicker">خزمەتگوزارییەکانمان</div><h2>توانای خۆت لە بازاڕدا پەرە پێ بدە</h2><p>ئامانج تەنها کردنەوەی مامەڵە نییە؛ ئامانج تێگەیشتن لە بازاڕ و بڕیاردانی بەئاگاییە.</p></div>
+<div class="cards">
+<article class="card"><div class="ico">⌁</div><h3>فێربوونی بازاڕی دراو</h3><p>فێربوونی بنەماکانی بازاڕی دراو، جۆری مامەڵە، پیپ و جیاوازی نرخی کڕین و فرۆشتن.</p></article>
+<article class="card"><div class="ico">◈</div><h3>شیکردنەوەی تەکنیکی</h3><p>خوێندنەوەی هێڵکاری، پێکهاتەی بازاڕ، ئاستەکانی پاڵپشتی و بەرگری و شوێنە گرنگەکانی نرخ.</p></article>
+<article class="card"><div class="ico">◎</div><h3>بەڕێوەبردنی مەترسی</h3><p>فێربوونی ڕێژەی مەترسی و قازانج، قەبارەی مامەڵە و سنووردارکردنی زیان بۆ پاراستنی سەرمایە.</p></article>
+<article class="card"><div class="ico">⌘</div><h3>پلاندانانی مامەڵە</h3><p>دروستکردنی پلانی ڕوون، تۆمارکردنی مامەڵەکان و هەڵسەنگاندنەوەی ئەنجامەکان.</p></article>
+<article class="card"><div class="ico">◉</div><h3>ڕاهێنانی دەروونی تریدر</h3><p>پەرەپێدانی سەبر و پابەندبوون بە ڕێسا و دوورکەوتنەوە لە بڕیاری خێرا و هەستی.</p></article>
+<article class="card"><div class="ico">✧</div><h3>کۆمەڵگەی فێرخوازان</h3><p>شوێنێک بۆ گۆڕینەوەی زانیاری، گفتوگۆی فێرکاری و هاوبەشکردنی تێڕوانینەکان.</p></article>
+</div>
+</div>
+</section>
 
-        <section id="features" class="features">
+<section class="market" id="markets">
+<div class="wrap">
+<div class="head"><div class="kicker">چاودێری بازاڕ</div><h2>نموونەی خشتەی نرخەکان</h2><p>شێوازی پیشاندانی زانیاریی بازاڕ لە پلاتفۆرمەکەدا.</p></div>
+<div class="table">
+<div class="row heading"><span>جۆری دراو</span><span>نرخ</span><span>گۆڕانکاری</span><span>ئاراستە</span></div>
+<div class="row"><span class="ltr">EUR/USD</span><span class="ltr">١.٠٨٤٢٠</span><span class="ltr up">+٠.٢٤٪</span><span class="up">بەرەو سەرەوە</span></div>
+<div class="row"><span class="ltr">GBP/USD</span><span class="ltr">١.٢٧١٥٠</span><span class="ltr down">−٠.١٢٪</span><span class="down">بەرەو خوارەوە</span></div>
+<div class="row"><span class="ltr">XAU/USD</span><span class="ltr">٢,٣٤٥.٦٠</span><span class="ltr up">+٠.٦٨٪</span><span class="up">بەرەو سەرەوە</span></div>
+<div class="row"><span class="ltr">BTC/USD</span><span class="ltr">٦٧,٤٢٠.٠٠</span><span class="ltr up">+١.١٥٪</span><span class="up">بەرەو سەرەوە</span></div>
+</div>
+<div class="note">ئاگاداری: ئەم نرخانە تەنها نموونەن و نرخی ڕاستەوخۆی بازاڕ نین.</div>
+</div>
+</section>
 
-            <div class="feature">
-                <h3>📚 فێرکاری</h3>
-                <p>وانە و کۆرسەکانی فێربوونی SMC</p>
-            </div>
+<section id="method">
+<div class="wrap method">
+<div><div class="kicker">ڕێگای فێربوون</div><h2>هەر هەنگاوێک بە پلانی ڕوون دەست پێ دەکات</h2><p>لە TARGET POIN (SKT) گرنگی بە فێربوونی دروست و پرۆسەی ڕێکخراو دەدەین، نەک بەڵێنی قازانجی خێرا. هەر بڕیارێک دەبێت پشت بە زانیاری و کۆنترۆڵی مەترسی ببەستێت.</p></div>
+<div class="methodbox">
+<div class="kicker">هەنگاوەکانی فێربوون</div>
+<div class="steps">
+<div class="step"><div class="num">١</div><div><b>بنەماکان فێربە</b><small>زمان و شێوازی کارکردنی بازاڕ بناسە.</small></div></div>
+<div class="step"><div class="num">٢</div><div><b>هێڵکاریی نرخ شیکەرەوە</b><small>ئاراستە و شوێنە گرنگەکانی نرخ دیاری بکە.</small></div></div>
+<div class="step"><div class="num">٣</div><div><b>مەترسی کۆنترۆڵ بکە</b><small>پێش هەر مامەڵەیەک زیانی ئەگەری و پلانی خۆت بزانە.</small></div></div>
+<div class="step"><div class="num">٤</div><div><b>ئەنجامەکان هەڵبسەنگێنە</b><small>مامەڵەکان تۆمار بکە و لە هەڵەکانت فێربە.</small></div></div>
+</div>
+</div>
+</div>
+</section>
 
-            <div class="feature">
-                <h3>📊 شیکردنەوە</h3>
-                <p>شیکردنەوەی بازاڕ و ئاڕاستەی نرخ</p>
-            </div>
+<section class="auth-section" id="account">
+<div class="wrap">
+<div class="head"><div class="kicker">ئەندامێتی</div><h2>بە هەژمارەکەتەوە پەیوەست بە</h2><p>هەژمارێک دروست بکە یان بچۆ ژوورەوە بۆ بەردەوامبوون.</p></div>
+<div class="auth-card">
+<h3 id="authTitle">چوونەژوورەوە / دروستکردنی هەژمار</h3>
+<p>ئیمەیڵ و وشەی نهێنی بنووسە.</p>
+<form id="authForm">
+<input type="email" id="email" placeholder="ئیمەیڵ" autocomplete="email" required>
+<input type="password" id="password" placeholder="وشەی نهێنی (لانیکەم ٨ پیت)" autocomplete="current-password" minlength="8" required>
+<div class="auth-actions">
+<button class="btn" type="submit" id="loginBtn">چوونەژوورەوە</button>
+<button class="btn alt" type="button" id="signupBtn">دروستکردنی هەژمار</button>
+</div>
+</form>
+<div class="auth-message" id="authMessage" role="status"></div>
+<div class="auth-status" id="authStatus"></div>
+<button class="btn alt" type="button" id="logoutBtn">دەرچوون لە هەژمار</button>
+</div>
+</div>
+</section>
 
-            <div class="feature">
-                <h3>🎯 پلانی ئەندامێتی</h3>
-                <p>دەستگەیشتن بە خزمەتگوزارییە تایبەتەکان</p>
-            </div>
+<section id="contact">
+<div class="wrap">
+<div class="contact">
+<div><div class="kicker">بەشداری لە TARGET POIN</div><h2>ئامادەیت دەست بە فێربوون بکەیت؟</h2><p>بۆ زانیاری زیاتر دەربارەی وانە و خزمەتگوزارییەکان پەیوەندیمان پێوە بکە.</p></div>
+<a class="btn" href="mailto:CONTACT-EMAIL?subject=پرسیار%20دەربارەی%20TARGET%20POIN">پەیوەندیمان پێوە بکە ←</a>
+</div>
+</div>
+</section>
+</main>
 
-        </section>
+<footer>
+<div class="wrap">
+<div class="foot">
+<div class="brand"><div class="logo">SKT</div><div>TARGET POIN<small>فێربوون • شیکردنەوە • ستراتیژی</small></div></div>
+<span>© ٢٠٢٦ TARGET POIN (SKT) ـ هەموو مافەکان پارێزراون.</span>
+<a href="#home">گەڕانەوە بۆ سەرەوە ↑</a>
+</div>
+<div class="disclaimer">ئاگاداری مەترسی: مامەڵەکردن لە بازاڕی دراو و بازاڕە داراییەکان مەترسیی بەرزی هەیە و لەوانەیە بەشێک یان تەواوی سەرمایەکەت لەدەست بدەیت. ئەم ماڵپەڕە تەنها بۆ فێربوون و زانیارییە؛ هیچ بەڵێنێکی قازانج یان ڕاسپاردەی دارایی نادات. نرخە پیشاندراوەکان نموونەیین.</div>
+</div>
+</footer>
 
-        <section id="login" class="login">
-            <h2>چوونەژوورەوە</h2>
-            <input type="email" id="email" placeholder="ئیمەیڵ">
-            <input type="password" id="password" placeholder="وشەی نهێنی">
-            <button id="loginBtn">چوونەژوورەوە</button>
-            <button id="signupBtn">دروستکردنی هەژمار</button>
-            <p id="message"></p>
-        </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* مێنیوی مۆبایل */
+const menu = document.getElementById('menu');
+const links = document.getElementById('links');
 
-    </main>
+menu.addEventListener('click', () => {
+  links.classList.toggle('open');
+});
 
-    <footer>
-        TARGET POINT © 2026
-    </footer>
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => links.classList.remove('open'));
+});
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.js"></script>
+/* پەیوەندی بە Supabase */
+const SUPABASE_URL = "https://baklysdiwclrcintprqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KJiFyNrzyw7GG_wweEK8EA_rYOWw-2D";
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const authForm = document.getElementById('authForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const loginBtn = document.getElementById('loginBtn');
+const signupBtn = document.getElementById('signupBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const authMessage = document.getElementById('authMessage');
+const authStatus = document.getElementById('authStatus');
+
+function showAuthMessage(message, color) {
+  authMessage.textContent = message;
+  authMessage.style.color = color || 'var(--gold)';
+}
+
+function setBusy(busy) {
+  loginBtn.disabled = busy;
+  signupBtn.disabled = busy;
+  loginBtn.style.opacity = busy ? '.6' : '1';
+  signupBtn.style.opacity = busy ? '.6' : '1';
+}
+
+function showSignedIn(session) {
+  if (session) {
+    authStatus.textContent = 'بەخێربێیت! چوویتە ژوورەوە.';
+    logoutBtn.style.display = 'block';
+  } else {
+    authStatus.textContent = '';
+    logoutBtn.style.display = 'none';
+  }
+}
+
+signupBtn.addEventListener('click', async () => {
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    showAuthMessage('تکایە ئیمەیڵ و وشەی نهێنی بنووسە.', 'var(--red)');
+    return;
+  }
+
+  if (password.length < 8) {
+    showAuthMessage('وشەی نهێنی دەبێت لانیکەم ٨ پیت بێت.', 'var(--red)');
+    return;
+  }
+
+  setBusy(true);
+  showAuthMessage('تکایە چاوەڕێ بکە...');
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: 'https://targetpoint158.github.io/target-point-skt/'
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      showAuthMessage('هەژمارەکەت بە سەرکەوتوویی دروست بوو.', 'var(--green)');
+      showSignedIn(data.session);
+    } else {
+      showAuthMessage('تۆمارکردنت سەرکەوتوو بوو. تکایە ئیمەیڵەکەت بپشکنە و پشتڕاستی بکەرەوە.', 'var(--green)');
+    }
+  } catch (error) {
+    showAuthMessage('هەڵە: ' + error.message, 'var(--red)');
+  } finally {
+    setBusy(false);
+  }
+});
+
+authForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    showAuthMessage('تکایە ئیمەیڵ و وشەی نهێنی بنووسە.', 'var(--red)');
+    return;
+  }
+
+  setBusy(true);
+  showAuthMessage('چوونەژوورەوە...');
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    showAuthMessage('چوونەژوورەوە سەرکەوتوو بوو.', 'var(--green)');
+    showSignedIn(data.session);
+  } catch (error) {
+    showAuthMessage('هەڵە: ' + error.message, 'var(--red)');
+  } finally {
+    setBusy(false);
+  }
+});
+
+logoutBtn.addEventListener('click', async () => {
+  logoutBtn.disabled = true;
+  const { error } = await supabaseClient.auth.signOut();
+  logoutBtn.disabled = false;
+
+  if (error) {
+    showAuthMessage('هەڵە لە دەرچوون: ' + error.message, 'var(--red)');
+  } else {
+    showAuthMessage('بە سەرکەوتوویی دەرچوویت.', 'var(--green)');
+    showSignedIn(null);
+  }
+});
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (!error) showSignedIn(data.session);
+});
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  showSignedIn(session);
+});
+</script>
 </body>
 </html>

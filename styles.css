@@ -225,3 +225,39 @@ footer {
     padding: 20px;
   }
 }
+/* TARGET POINT - Mobile Menu */
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 75px;
+  right: 18px;
+  left: 18px;
+  z-index: 1000;
+  padding: 18px;
+  background: #111522;
+  border: 1px solid #d6ad55;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.nav-menu.active {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nav-menu a {
+  color: #d6ad55;
+  text-decoration: none;
+  font-size: 17px;
+  text-align: right;
+  padding: 10px;
+}
+
+#menuBtn {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: #d6ad55;
+  font-size: 30px;
+}

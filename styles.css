@@ -40,7 +40,7 @@ body {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1001;
 }
 
 .logo {
@@ -64,7 +64,42 @@ button {
 #menuBtn {
   background: transparent;
   color: var(--gold);
-  font-size: 26px;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.nav-menu {
+  display: none;
+  position: fixed;
+  top: 75px;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 20px;
+  background: #111722;
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.nav-menu.active {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-menu a {
+  display: block;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 17px;
+  text-align: right;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-menu a:hover {
+  background: #1b2636;
 }
 
 main {
@@ -89,21 +124,27 @@ main {
   margin-bottom: 15px;
 }
 
+.hero h2 {
+  margin-bottom: 12px;
+}
+
 .hero p {
   color: var(--muted);
   font-size: 17px;
   margin-bottom: 25px;
 }
 
-.hero button {
+.gold-btn {
+  display: inline-block;
   background: var(--gold);
   color: #111;
   padding: 12px 30px;
   border-radius: 8px;
   font-weight: bold;
+  text-decoration: none;
 }
 
-.hero button:hover {
+.gold-btn:hover {
   background: var(--gold-light);
   transform: translateY(-3px);
 }
@@ -224,40 +265,4 @@ footer {
   .login {
     padding: 20px;
   }
-}
-/* TARGET POINT - Mobile Menu */
-.nav-menu {
-  display: none;
-  position: absolute;
-  top: 75px;
-  right: 18px;
-  left: 18px;
-  z-index: 1000;
-  padding: 18px;
-  background: #111522;
-  border: 1px solid #d6ad55;
-  border-radius: 14px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-}
-
-.nav-menu.active {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.nav-menu a {
-  color: #d6ad55;
-  text-decoration: none;
-  font-size: 17px;
-  text-align: right;
-  padding: 10px;
-}
-
-#menuBtn {
-  cursor: pointer;
-  background: transparent;
-  border: none;
-  color: #d6ad55;
-  font-size: 30px;
 }

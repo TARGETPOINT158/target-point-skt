@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#090d16">
 <title>TARGET POINT | SKT</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
 <style>
 :root{--bg:#090d16;--card:#111927;--gold:#d6ad55;--light:#f1d58a;--text:#f4f4f4;--muted:#a5adbb;--border:#273244;--green:#4bb889}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,6 +29,8 @@ section.content{max-width:1120px;margin:auto;padding:58px 22px}
 .card,.course-card{background:linear-gradient(145deg,#151f30,#101723);border:1px solid var(--border);border-radius:15px;padding:24px;text-align:center}
 .card .symbol{font-size:32px}.card h3,.course-body h3{color:var(--gold);margin:8px 0}.card p,.course-body p{color:var(--muted);font-size:14px}
 .market div{padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center}.market strong{display:block;color:var(--gold);font-size:20px}.market small{color:var(--muted)}
+.chart-container{width:100%;height:650px;background:#0b111c;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.chart-container tv-advanced-chart{display:block;width:100%;height:100%;min-height:500px}
 .note{color:var(--muted);font-size:12px;text-align:center;margin-top:15px}
 .auth-wrap{max-width:490px;margin:auto}.auth-box{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:26px}
 .auth-box h2{text-align:center;color:var(--gold);margin-bottom:17px}.tabs{display:flex;gap:10px;margin-bottom:18px}
@@ -80,6 +84,7 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 @media(max-width:700px){
 #menu{display:block}.links{display:none;position:absolute;top:70px;right:12px;left:12px;background:#111927;border:1px solid var(--gold);border-radius:12px;padding:15px;flex-direction:column;gap:10px;align-items:stretch}
 .links.open{display:flex}.links a{padding:7px}.cards,.market,.course-grid{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr 1fr}.hero{min-height:460px}section.content{padding:42px 16px}
+.chart-container{height:520px}
 }
 @media(max-width:500px){.vip-grid{grid-template-columns:1fr}}
 </style>
@@ -113,8 +118,6 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 
 <section class="content" id="memberDashboard">
   <div class="section-title"><h2>داشبۆردی ئەندام</h2><p>شوێنکەوتنی فێربوون و پێشکەوتنی کەسی</p></div>
-
-  <!-- VIP SUBSCRIPTION: هەر ئەندامێک تەنها زانیاریی خۆی دەبینێت -->
   <div class="vip-card">
     <h3>👑 ئەندامێتی VIP ـی من</h3>
     <div id="vipMessage" class="vip-empty">تکایە چاوەڕێ بکە...</div>
@@ -129,7 +132,6 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
       <p id="vipStatus" class="vip-status"></p>
     </div>
   </div>
-
   <div class="dash-grid">
     <div class="stat"><strong id="statCourses">0</strong><span>کۆرسی بەردەست</span></div>
     <div class="stat"><strong id="statLessons">0</strong><span>کۆی وانەکان</span></div>
@@ -157,9 +159,19 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 </section>
 
 <section class="content" id="markets">
-  <div class="section-title"><h2>بازاڕە داراییەکان</h2><p>شوێنێک بۆ فێربوون و بەدواداچوون</p></div>
-  <div class="market"><div><strong>GOLD</strong><small>ئاڵتون</small></div><div><strong>FOREX</strong><small>بازاڕی دراو</small></div><div><strong>CRYPTO</strong><small>دراوی دیجیتاڵ</small></div></div>
-  <p class="note">ئەم بەشانە بۆ ناساندنی بازاڕەکانن؛ نرخی زیندووی بازاڕ لێرە پیشان نادرێت.</p>
+  <div class="section-title">
+    <h2>بازاڕە داراییەکان</h2>
+    <p>چارتى زیندووی بازاڕی ئاڵتون</p>
+  </div>
+  <div class="chart-container">
+    <tv-advanced-chart
+      symbol="OANDA:XAUUSD"
+      interval="5"
+      allow-symbol-change>
+    </tv-advanced-chart>
+  </div>
+  <p class="note">سەرچاوەی چارت: TradingView | XAUUSD | 5 Minutes</p>
+  <p class="note">تێبینی: نرخی چارتەکە لەوانەیە بە پێی سەرچاوەی داتا کەمێک جیاواز یان دوا بکەوێت لە نرخی بروکەرەکەت.</p>
 </section>
 
 <section class="content" id="method">
@@ -243,11 +255,9 @@ function formatDate(value){
  return date.toLocaleDateString("ku-IQ",{year:"numeric",month:"long",day:"numeric"});
 }
 
-/* VIP: تەنها subscription ـی ئەم user ـە دەخوێنێتەوە */
 async function loadMyVIP(uid,version){
  $("vipDetails").style.display="none";
  $("vipMessage").textContent="تکایە چاوەڕێ بکە...";
-
  const {data,error}=await supabaseClient
   .from("member_subscriptions")
   .select("plan_name,starts_at,ends_at,status")
@@ -255,33 +265,26 @@ async function loadMyVIP(uid,version){
   .order("ends_at",{ascending:false})
   .limit(1)
   .maybeSingle();
-
  if(version!==requestVersion||currentUserId!==uid)return;
-
  if(error){
   console.error("VIP loading error:",error);
   $("vipMessage").textContent="نەتوانرا زانیاریی ئەندامێتی VIP بخوێندرێتەوە. تکایە دواتر هەوڵ بدەرەوە.";
   return;
  }
-
  if(!data){
   $("vipMessage").textContent="هیچ پلانی VIP بۆ هەژمارەکەت تۆمار نەکراوە.";
   return;
  }
-
  const endDate=data.ends_at?new Date(data.ends_at):null;
  const validEnd=endDate&&!Number.isNaN(endDate.getTime());
  const remaining=validEnd?Math.ceil((endDate.getTime()-Date.now())/86400000):null;
  const isExpired=(String(data.status||"").toLowerCase()==="expired")||(remaining!==null&&remaining<=0);
-
  $("vipPlan").textContent=data.plan_name||"پلانی VIP";
  $("vipStart").textContent=formatDate(data.starts_at);
  $("vipEnd").textContent=formatDate(data.ends_at);
-
  const state=$("vipState");
  const status=$("vipStatus");
  const days=$("vipDays");
-
  if(isExpired){
   state.textContent="بەسەرچووە";
   state.className="vip-expired";
@@ -301,7 +304,6 @@ async function loadMyVIP(uid,version){
   status.textContent="زانیاریی ماوەی پلانت بەردەست نییە.";
   status.className="vip-status";
  }
-
  $("vipMessage").textContent="";
  $("vipDetails").style.display="block";
 }
@@ -328,7 +330,6 @@ async function showAccount(session){
  $("adminPanel").style.display="none";$("coursesSection").style.display="none";$("memberDashboard").style.display="none";$("lessonsArea").style.display="none";
  $("welcome").textContent="بەخێربێیت بۆ TARGET POINT — "+session.user.email;
  $("memberStatus").textContent="دۆخی هەژمار: چاوەڕوانی پشتڕاستکردنەوە...";
-
  const {data:profile,error}=await supabaseClient.from("profiles").select("role,status").eq("id",uid).maybeSingle();
  if(version!==requestVersion||currentUserId!==uid)return;
  if(error||!profile){$("memberStatus").textContent="نەتوانرا زانیاریی هەژمارەکەت بخوێندرێتەوە.";return}
@@ -339,11 +340,7 @@ async function showAccount(session){
  $("memberStatus").textContent="هەژمارەکەت پەسەندکراوە. بەخێربێیت.";
  $("coursesSection").style.display="block";
  $("memberDashboard").style.display="block";
-
- await Promise.all([
-  loadCoursesAndProgress(uid,version),
-  loadMyVIP(uid,version)
- ]);
+ await Promise.all([loadCoursesAndProgress(uid,version),loadMyVIP(uid,version)]);
  if(version!==requestVersion||currentUserId!==uid)return;
  if(profile.role==="admin"){$("adminPanel").style.display="block";await loadMembers()}
 }

@@ -11,24 +11,26 @@
 
     <header class="header">
         <div class="logo">TARGET <span>POINT</span></div>
-        <button id="menuBtn">☰</button>
-    </header> <nav id="navMenu" class="nav-menu">
-  <a href="#top">پەڕەی سەرەکی</a>
-  <a href="#features">فێرکاری و شیکردنەوە</a>
-  <section id="top" class="hero">
+        <button id="menuBtn" type="button" aria-label="مێنیو">☰</button>
+    </header>
 
-</nav>
+    <nav id="navMenu" class="nav-menu">
+        <a href="#top">پەڕەی سەرەکی</a>
+        <a href="#features">فێرکاری و شیکردنەوە</a>
+        <a href="#login">چوونەژوورەوە</a>
+    </nav>
 
     <main>
-        <section class="hero">
-            <h1>TARGET POINT</h1>
-             <section id="features" class="features">
 
+        <section id="top" class="hero">
+            <h1>TARGET POINT</h1>
+            <h2>پلاتفۆرمی فێربوون و شیکردنەوەی بازاڕ</h2>
             <p>ڕێگایەکی نوێ بۆ فێربوونی بازاڕە داراییەکان</p>
             <a href="#login" class="gold-btn">دەستپێبکە</a>
         </section>
 
-        <section class="features">
+        <section id="features" class="features">
+
             <div class="feature">
                 <h3>📚 فێرکاری</h3>
                 <p>وانە و کۆرسەکانی فێربوونی SMC</p>
@@ -43,6 +45,7 @@
                 <h3>🎯 پلانی ئەندامێتی</h3>
                 <p>دەستگەیشتن بە خزمەتگوزارییە تایبەتەکان</p>
             </div>
+
         </section>
 
         <section id="login" class="login">
@@ -53,12 +56,15 @@
             <button id="signupBtn">دروستکردنی هەژمار</button>
             <p id="message"></p>
         </section>
+
     </main>
 
     <footer>
         TARGET POINT © 2026
     </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
+
 </body>
 </html>

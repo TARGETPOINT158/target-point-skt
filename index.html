@@ -55,6 +55,18 @@ section.content{max-width:1120px;margin:auto;padding:58px 22px}
 .dash-panel{background:#101c2b;border:1px solid var(--border);border-radius:14px;padding:20px;margin:15px 0}
 .dash-panel h3{color:var(--gold);margin-bottom:10px}
 .history-item{padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:14px}
+
+/* VIP MEMBER CARD */
+.vip-card{background:linear-gradient(145deg,#202b3d,#101723);border:1px solid var(--gold);border-radius:15px;padding:22px;margin:15px 0}
+.vip-card h3{color:var(--light);margin-bottom:14px}
+.vip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.vip-item{background:#090d16;border:1px solid var(--border);border-radius:10px;padding:13px}
+.vip-item span{display:block;color:var(--muted);font-size:13px}
+.vip-item strong{display:block;color:var(--light);font-size:16px;overflow-wrap:anywhere}
+.vip-status{margin-top:14px;text-align:center;font-weight:bold;color:var(--gold)}
+.vip-active{color:#4bb889}
+.vip-expired{color:#ff7777}
+.vip-empty{color:var(--muted);text-align:center;padding:12px}
 #adminPanel{margin:25px auto;padding:22px;background:#101c2b;border:1px solid var(--gold);border-radius:16px}
 .admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .member-row{padding:15px;margin:12px 0;background:#090d16;border:1px solid var(--border);border-radius:10px;overflow-wrap:anywhere}
@@ -69,6 +81,7 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 #menu{display:block}.links{display:none;position:absolute;top:70px;right:12px;left:12px;background:#111927;border:1px solid var(--gold);border-radius:12px;padding:15px;flex-direction:column;gap:10px;align-items:stretch}
 .links.open{display:flex}.links a{padding:7px}.cards,.market,.course-grid{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr 1fr}.hero{min-height:460px}section.content{padding:42px 16px}
 }
+@media(max-width:500px){.vip-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -88,6 +101,7 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
   <p>پلاتفۆرمێک بۆ فێربوونی بنەماکانی بازاڕ، فێرکاریی SMC و بەدواداچوونی شیکردنەوەی بازاڕە داراییەکان.</p>
   <a class="gold-btn" href="#account">دەستپێبکە</a>
 </section>
+
 <section class="content" id="services">
   <div class="section-title"><h2>خزمەتگوزارییەکانمان</h2><p>هەنگاو بە هەنگاو بەرەو زانیاریی زیاتر</p></div>
   <div class="cards">
@@ -99,6 +113,23 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 
 <section class="content" id="memberDashboard">
   <div class="section-title"><h2>داشبۆردی ئەندام</h2><p>شوێنکەوتنی فێربوون و پێشکەوتنی کەسی</p></div>
+
+  <!-- VIP SUBSCRIPTION: هەر ئەندامێک تەنها زانیاریی خۆی دەبینێت -->
+  <div class="vip-card">
+    <h3>👑 ئەندامێتی VIP ـی من</h3>
+    <div id="vipMessage" class="vip-empty">تکایە چاوەڕێ بکە...</div>
+    <div id="vipDetails" style="display:none">
+      <div class="vip-grid">
+        <div class="vip-item"><span>پلانی ئەندامێتی</span><strong id="vipPlan">—</strong></div>
+        <div class="vip-item"><span>دۆخی ئەندامێتی</span><strong id="vipState">—</strong></div>
+        <div class="vip-item"><span>بەرواری دەستپێک</span><strong id="vipStart">—</strong></div>
+        <div class="vip-item"><span>بەرواری کۆتایی</span><strong id="vipEnd">—</strong></div>
+        <div class="vip-item"><span>ماوەی ماوە</span><strong id="vipDays">—</strong></div>
+      </div>
+      <p id="vipStatus" class="vip-status"></p>
+    </div>
+  </div>
+
   <div class="dash-grid">
     <div class="stat"><strong id="statCourses">0</strong><span>کۆرسی بەردەست</span></div>
     <div class="stat"><strong id="statLessons">0</strong><span>کۆی وانەکان</span></div>
@@ -130,6 +161,7 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
   <div class="market"><div><strong>GOLD</strong><small>ئاڵتون</small></div><div><strong>FOREX</strong><small>بازاڕی دراو</small></div><div><strong>CRYPTO</strong><small>دراوی دیجیتاڵ</small></div></div>
   <p class="note">ئەم بەشانە بۆ ناساندنی بازاڕەکانن؛ نرخی زیندووی بازاڕ لێرە پیشان نادرێت.</p>
 </section>
+
 <section class="content" id="method">
   <div class="section-title"><h2>ئامانجمان چییە؟</h2><p>زانیاری، فێربوون و بەڕێوەبردنی مەترسی</p></div>
   <div class="cards">
@@ -164,6 +196,7 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
   <div class="admin-top"><h3>لیستی ئەندامەکان</h3><button class="action-btn" id="refreshMembers" type="button">نوێکردنەوەی لیست</button></div>
   <p id="adminMessage" role="status" aria-live="polite"></p><div id="membersList"></div>
 </section>
+
 <section class="content contact" id="contact">
   <div class="section-title"><h2>پەیوەندیمان پێوە بکە</h2><p>بۆ پرسیار و پێشنیارەکان</p></div>
   <a href="mailto:dlshadmerza07740880119@gmail.com">dlshadmerza07740880119@gmail.com</a>
@@ -178,20 +211,116 @@ const SUPABASE_KEY="sb_publishable_KJiFyNrzyw7GG_wweEK8EA_rYOWw-2D";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let signupMode=false,currentUserId=null,activeCourseId=null,requestVersion=0;
+
 $("menu").addEventListener("click",()=>$("links").classList.toggle("open"));
 $("links").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("links").classList.remove("open")));
 function showMessage(text,color="#d6ad55"){$("message").textContent=text;$("message").style.color=color}
-function setMode(isSignup){signupMode=isSignup;$("formTitle").textContent=isSignup?"دروستکردنی هەژمار":"چوونەژوورەوە";$("submitBtn").textContent=isSignup?"دروستکردنی هەژمار":"چوونەژوورەوە";$("loginTab").classList.toggle("selected",!isSignup);$("signupTab").classList.toggle("selected",isSignup);$("password").autocomplete=isSignup?"new-password":"current-password";showMessage("")}
-$("loginTab").addEventListener("click",()=>setMode(false));$("signupTab").addEventListener("click",()=>setMode(true));
+function setMode(isSignup){
+ signupMode=isSignup;
+ $("formTitle").textContent=isSignup?"دروستکردنی هەژمار":"چوونەژوورەوە";
+ $("submitBtn").textContent=isSignup?"دروستکردنی هەژمار":"چوونەژوورەوە";
+ $("loginTab").classList.toggle("selected",!isSignup);
+ $("signupTab").classList.toggle("selected",isSignup);
+ $("password").autocomplete=isSignup?"new-password":"current-password";
+ showMessage("")
+}
+$("loginTab").addEventListener("click",()=>setMode(false));
+$("signupTab").addEventListener("click",()=>setMode(true));
+
 function showSignedOut(){
  currentUserId=null;requestVersion++;
  $("authBox").style.display="block";$("accountInfo").style.display="none";
  $("adminPanel").style.display="none";$("coursesSection").style.display="none";
  $("memberDashboard").style.display="none";$("lessonsArea").style.display="none";
+ $("vipDetails").style.display="none";
+ $("vipMessage").textContent="بۆ بینینی زانیاریی VIP، تکایە بچۆرە ژوورەوە.";
 }
+
+function formatDate(value){
+ if(!value)return "—";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "—";
+ return date.toLocaleDateString("ku-IQ",{year:"numeric",month:"long",day:"numeric"});
+}
+
+/* VIP: تەنها subscription ـی ئەم user ـە دەخوێنێتەوە */
+async function loadMyVIP(uid,version){
+ $("vipDetails").style.display="none";
+ $("vipMessage").textContent="تکایە چاوەڕێ بکە...";
+
+ const {data,error}=await supabaseClient
+  .from("member_subscriptions")
+  .select("plan_name,starts_at,ends_at,status")
+  .eq("user_id",uid)
+  .order("ends_at",{ascending:false})
+  .limit(1)
+  .maybeSingle();
+
+ if(version!==requestVersion||currentUserId!==uid)return;
+
+ if(error){
+  console.error("VIP loading error:",error);
+  $("vipMessage").textContent="نەتوانرا زانیاریی ئەندامێتی VIP بخوێندرێتەوە. تکایە دواتر هەوڵ بدەرەوە.";
+  return;
+ }
+
+ if(!data){
+  $("vipMessage").textContent="هیچ پلانی VIP بۆ هەژمارەکەت تۆمار نەکراوە.";
+  return;
+ }
+
+ const endDate=data.ends_at?new Date(data.ends_at):null;
+ const validEnd=endDate&&!Number.isNaN(endDate.getTime());
+ const remaining=validEnd?Math.ceil((endDate.getTime()-Date.now())/86400000):null;
+ const isExpired=(String(data.status||"").toLowerCase()==="expired")||(remaining!==null&&remaining<=0);
+
+ $("vipPlan").textContent=data.plan_name||"پلانی VIP";
+ $("vipStart").textContent=formatDate(data.starts_at);
+ $("vipEnd").textContent=formatDate(data.ends_at);
+
+ const state=$("vipState");
+ const status=$("vipStatus");
+ const days=$("vipDays");
+
+ if(isExpired){
+  state.textContent="بەسەرچووە";
+  state.className="vip-expired";
+  days.textContent="کاتی پلانت تەواو بووە";
+  status.textContent="ئەندامێتی VIP ـەکەت بەسەرچووە.";
+  status.className="vip-status vip-expired";
+ }else if(remaining!==null){
+  state.textContent="چالاکە";
+  state.className="vip-active";
+  days.textContent=remaining===1?"تەنها ١ ڕۆژ ماوە":remaining+" ڕۆژ ماوە";
+  status.textContent="ئەندامێتی VIP ـەکەت چالاکە.";
+  status.className="vip-status vip-active";
+ }else{
+  state.textContent=data.status||"تۆمارکراوە";
+  state.className="";
+  days.textContent="بەرواری کۆتایی دیاری نەکراوە";
+  status.textContent="زانیاریی ماوەی پلانت بەردەست نییە.";
+  status.className="vip-status";
+ }
+
+ $("vipMessage").textContent="";
+ $("vipDetails").style.display="block";
+}
+
 function getVideoEmbed(url){
- try{const u=new URL(url),h=u.hostname.toLowerCase();if(h==="youtu.be"||h.endsWith("youtube.com")){let id=h==="youtu.be"?u.pathname.split("/").filter(Boolean)[0]||"":u.pathname==="/watch"?u.searchParams.get("v")||"":(["embed","shorts","live"].includes(u.pathname.split("/").filter(Boolean)[0])?u.pathname.split("/").filter(Boolean)[1]||"":"");if(/^[a-zA-Z0-9_-]{11}$/.test(id))return "https://www.youtube-nocookie.com/embed/"+id}if(h==="vimeo.com"||h.endsWith(".vimeo.com")){let id=u.pathname.split("/").filter(Boolean).pop()||"";if(/^\d+$/.test(id))return "https://player.vimeo.com/video/"+id}}catch(e){}return null
+ try{
+  const u=new URL(url),h=u.hostname.toLowerCase();
+  if(h==="youtu.be"||h.endsWith("youtube.com")){
+   let id=h==="youtu.be"?u.pathname.split("/").filter(Boolean)[0]||"":u.pathname==="/watch"?u.searchParams.get("v")||"":(["embed","shorts","live"].includes(u.pathname.split("/").filter(Boolean)[0])?u.pathname.split("/").filter(Boolean)[1]||"":"");
+   if(/^[a-zA-Z0-9_-]{11}$/.test(id))return "https://www.youtube-nocookie.com/embed/"+id
+  }
+  if(h==="vimeo.com"||h.endsWith(".vimeo.com")){
+   let id=u.pathname.split("/").filter(Boolean).pop()||"";
+   if(/^\d+$/.test(id))return "https://player.vimeo.com/video/"+id
+  }
+ }catch(e){}
+ return null
 }
+
 async function showAccount(session){
  if(!session){showSignedOut();return}
  const uid=session.user.id;currentUserId=uid;const version=++requestVersion;
@@ -199,17 +328,28 @@ async function showAccount(session){
  $("adminPanel").style.display="none";$("coursesSection").style.display="none";$("memberDashboard").style.display="none";$("lessonsArea").style.display="none";
  $("welcome").textContent="بەخێربێیت بۆ TARGET POINT — "+session.user.email;
  $("memberStatus").textContent="دۆخی هەژمار: چاوەڕوانی پشتڕاستکردنەوە...";
+
  const {data:profile,error}=await supabaseClient.from("profiles").select("role,status").eq("id",uid).maybeSingle();
  if(version!==requestVersion||currentUserId!==uid)return;
  if(error||!profile){$("memberStatus").textContent="نەتوانرا زانیاریی هەژمارەکەت بخوێندرێتەوە.";return}
- if(profile.status!=="approved"){$("memberStatus").textContent="هەژمارەکەت هێشتا پەسەند نەکراوە. تکایە چاوەڕێی بەڕێوەبەر بکە.";return}
+ if(profile.status!=="approved"){
+  $("memberStatus").textContent="هەژمارەکەت هێشتا پەسەند نەکراوە. تکایە چاوەڕێی بەڕێوەبەر بکە.";
+  return;
+ }
  $("memberStatus").textContent="هەژمارەکەت پەسەندکراوە. بەخێربێیت.";
- $("coursesSection").style.display="block";$("memberDashboard").style.display="block";
- await loadCoursesAndProgress(uid,version);
+ $("coursesSection").style.display="block";
+ $("memberDashboard").style.display="block";
+
+ await Promise.all([
+  loadCoursesAndProgress(uid,version),
+  loadMyVIP(uid,version)
+ ]);
  if(version!==requestVersion||currentUserId!==uid)return;
  if(profile.role==="admin"){$("adminPanel").style.display="block";await loadMembers()}
 }
+
 let allCourses=[],allLessons=[],completedIds=new Set(),progressRows=[];
+
 async function loadCoursesAndProgress(uid,version){
  $("courseList").replaceChildren();$("courseMessage").textContent="تکایە چاوەڕێ بکە...";
  const [courseRes,lessonRes,progressRes]=await Promise.all([
@@ -225,6 +365,7 @@ async function loadCoursesAndProgress(uid,version){
  completedIds=new Set(progressRows.map(x=>x.lesson_id));
  renderCourses();renderDashboard();
 }
+
 function renderCourses(){
  $("courseList").replaceChildren();
  if(!allCourses.length){$("courseMessage").textContent="لە ئێستادا هیچ کۆرسێکی بڵاوکراوە نییە.";return}
@@ -232,7 +373,9 @@ function renderCourses(){
  allCourses.forEach(course=>{
   const lessons=allLessons.filter(l=>l.course_id===course.id),done=lessons.filter(l=>completedIds.has(l.id)).length;
   const card=document.createElement("article");card.className="course-card";
-  if(course.image_url){const img=document.createElement("img");img.className="course-image";img.src=course.image_url;img.alt=course.title||"Course";img.loading="lazy";card.append(img)}
+  if(course.image_url){
+   const img=document.createElement("img");img.className="course-image";img.src=course.image_url;img.alt=course.title||"Course";img.loading="lazy";card.append(img)
+  }
   const body=document.createElement("div");body.className="course-body";
   const h=document.createElement("h3");h.textContent=course.title||"کۆرس";
   const p=document.createElement("p");p.textContent=course.description||"زانیاری زیاتر بەم زووانە.";
@@ -241,6 +384,7 @@ function renderCourses(){
   body.append(h,p,count,btn);card.append(body);$("courseList").append(card);
  });
 }
+
 function renderDashboard(){
  const total=allLessons.length,done=completedIds.size,pct=total?Math.round(done/total*100):0;
  $("statCourses").textContent=allCourses.length;$("statLessons").textContent=total;$("statDone").textContent=done;
@@ -248,8 +392,15 @@ function renderDashboard(){
  const history=$("learningHistory");history.replaceChildren();
  const rows=progressRows.slice().sort((a,b)=>new Date(b.completed_at)-new Date(a.completed_at));
  if(!rows.length){const p=document.createElement("p");p.className="status-message";p.textContent="هێشتا هیچ وانەیەک تەواو نەکراوە.";history.append(p);return}
- rows.forEach(row=>{const lesson=allLessons.find(l=>l.id===row.lesson_id);if(!lesson)return;const course=allCourses.find(c=>c.id===lesson.course_id);const item=document.createElement("div");item.className="history-item";item.textContent=(course?course.title+" — ":"")+lesson.title+" | "+new Date(row.completed_at).toLocaleDateString();history.append(item)})
+ rows.forEach(row=>{
+  const lesson=allLessons.find(l=>l.id===row.lesson_id);if(!lesson)return;
+  const course=allCourses.find(c=>c.id===lesson.course_id);
+  const item=document.createElement("div");item.className="history-item";
+  item.textContent=(course?course.title+" — ":"")+lesson.title+" | "+new Date(row.completed_at).toLocaleDateString();
+  history.append(item)
+ })
 }
+
 async function loadLessons(course){
  activeCourseId=course.id;$("lessonsArea").style.display="block";$("lessonsTitle").textContent="وانەکانی: "+course.title;$("lessonsList").replaceChildren();$("lessonMessage").textContent="تکایە چاوەڕێ بکە...";$("lessonsArea").scrollIntoView({behavior:"smooth",block:"start"});
  const lessons=allLessons.filter(l=>l.course_id===course.id);
@@ -261,11 +412,21 @@ async function loadLessons(course){
   const h=document.createElement("h4");h.textContent=(index+1)+". "+(lesson.title||"وانە");
   const p=document.createElement("p");p.textContent=lesson.description||"";
   item.append(h,p);
-  if(lesson.video_url){const embed=getVideoEmbed(lesson.video_url);if(embed){const frame=document.createElement("iframe");frame.className="video-frame";frame.src=embed;frame.title=lesson.title||"Lesson video";frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;item.append(frame)}else{const a=document.createElement("a");a.className="video-link";a.href=lesson.video_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="کردنەوەی ڤیدیۆ";item.append(a)}}
-  if(lesson.file_url){const a=document.createElement("a");a.className="video-link";a.href=lesson.file_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="داگرتنی فایل / پەڕگە";item.append(document.createElement("br"),a)}
+  if(lesson.video_url){
+   const embed=getVideoEmbed(lesson.video_url);
+   if(embed){
+    const frame=document.createElement("iframe");frame.className="video-frame";frame.src=embed;frame.title=lesson.title||"Lesson video";frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;item.append(frame)
+   }else{
+    const a=document.createElement("a");a.className="video-link";a.href=lesson.video_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="کردنەوەی ڤیدیۆ";item.append(a)
+   }
+  }
+  if(lesson.file_url){
+   const a=document.createElement("a");a.className="video-link";a.href=lesson.file_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="داگرتنی فایل / پەڕگە";item.append(document.createElement("br"),a)
+  }
   const done=completedIds.has(lesson.id),btn=document.createElement("button");btn.type="button";btn.textContent=done?"✓ وانەکە تەواو کراوە — لابردن":"وانەکەم تەواو کرد";btn.style.background=done?"#284b40":"var(--gold)";btn.style.color=done?"#fff":"#111";btn.addEventListener("click",()=>toggleLessonProgress(lesson,btn));item.append(document.createElement("br"),btn);$("lessonsList").append(item)
  });
 }
+
 async function toggleLessonProgress(lesson,button){
  if(!currentUserId)return;
  button.disabled=true;
@@ -280,6 +441,7 @@ async function toggleLessonProgress(lesson,button){
  }
  renderDashboard();renderCourses();await loadLessons(allCourses.find(c=>c.id===activeCourseId)||{id:activeCourseId,title:"کۆرس"});
 }
+
 async function loadMembers(){
  const list=$("membersList"),info=$("adminMessage");list.replaceChildren();info.textContent="تکایە چاوەڕێ بکە...";
  const {data,error}=await supabaseClient.rpc("admin_list_members");
@@ -293,30 +455,67 @@ async function loadMembers(){
   const role=document.createElement("p");role.textContent="ڕۆڵ: "+member.role;
   const created=document.createElement("p");created.textContent=member.created_at?"بەرواری دروستکردن: "+new Date(member.created_at).toLocaleDateString():"";
   card.append(email,status,role,created);
-  if(member.role!=="admin"){const actions=document.createElement("div");actions.className="member-actions";const approve=document.createElement("button");approve.textContent="پەسەندکردن";const reject=document.createElement("button");reject.className="reject";reject.textContent="ڕەتکردنەوە";approve.addEventListener("click",()=>changeMemberStatus(member.id,"approved",approve,reject));reject.addEventListener("click",()=>changeMemberStatus(member.id,"rejected",approve,reject));actions.append(approve,reject);card.append(actions)}
+  if(member.role!=="admin"){
+   const actions=document.createElement("div");actions.className="member-actions";
+   const approve=document.createElement("button");approve.textContent="پەسەندکردن";
+   const reject=document.createElement("button");reject.className="reject";reject.textContent="ڕەتکردنەوە";
+   approve.addEventListener("click",()=>changeMemberStatus(member.id,"approved",approve,reject));
+   reject.addEventListener("click",()=>changeMemberStatus(member.id,"rejected",approve,reject));
+   actions.append(approve,reject);card.append(actions)
+  }
   list.append(card)
  })
 }
+
 async function changeMemberStatus(userId,status,a,b){
- if(!currentUserId)return;a.disabled=true;b.disabled=true;$("adminMessage").textContent="تکایە چاوەڕێ بکە...";
- const {error}=await supabaseClient.rpc("admin_update_member_status",{p_user_id:userId,p_status:status});a.disabled=false;b.disabled=false;
+ if(!currentUserId)return;
+ a.disabled=true;b.disabled=true;$("adminMessage").textContent="تکایە چاوەڕێ بکە...";
+ const {error}=await supabaseClient.rpc("admin_update_member_status",{p_user_id:userId,p_status:status});
+ a.disabled=false;b.disabled=false;
  if(error){$("adminMessage").textContent="هەڵە: "+error.message;return}
  $("adminMessage").textContent="دۆخی ئەندام نوێکرایەوە.";await loadMembers()
 }
+
 $("refreshMembers").addEventListener("click",loadMembers);
+
 $("authForm").addEventListener("submit",async event=>{
- event.preventDefault();const email=$("email").value.trim(),password=$("password").value;
+ event.preventDefault();
+ const email=$("email").value.trim(),password=$("password").value;
  if(!email||password.length<8){showMessage("تکایە ئیمەیڵ و وشەی نهێنی دروست بنووسە.","#ff7070");return}
  $("submitBtn").disabled=true;showMessage("تکایە چاوەڕێ بکە...");
  try{
-  if(signupMode){const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:"https://targetpoint158.github.io/target-point-skt/"}});if(error)throw error;if(data.session){showMessage("هەژمارەکەت دروست بوو.");await showAccount(data.session)}else showMessage("تۆمارکردنت سەرکەوتوو بوو. تکایە ئیمەیڵەکەت بپشکنە و پشتڕاستی بکەرەوە.")}
-  else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;await showAccount(data.session);showMessage("")}
- }catch(error){showMessage("هەڵە: "+error.message,"#ff7070")}finally{$("submitBtn").disabled=false}
+  if(signupMode){
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:"https://targetpoint158.github.io/target-point-skt/"}});
+   if(error)throw error;
+   if(data.session){showMessage("هەژمارەکەت دروست بوو.");await showAccount(data.session)}
+   else showMessage("تۆمارکردنت سەرکەوتوو بوو. تکایە ئیمەیڵەکەت بپشکنە و پشتڕاستی بکەرەوە.")
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await showAccount(data.session);showMessage("")
+  }
+ }catch(error){
+  showMessage("هەڵە: "+error.message,"#ff7070")
+ }finally{
+  $("submitBtn").disabled=false
+ }
 });
-$("logoutBtn").addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showMessage("هەڵە لە چوونەدەرەوە: "+error.message,"#ff7070");else{showSignedOut();setMode(false);$("email").value="";$("password").value=""}});
-async function checkSession(){const {data,error}=await supabaseClient.auth.getSession();if(!error&&data.session)await showAccount(data.session);else showSignedOut()}
+
+$("logoutBtn").addEventListener("click",async()=>{
+ const {error}=await supabaseClient.auth.signOut();
+ if(error)showMessage("هەڵە لە چوونەدەرەوە: "+error.message,"#ff7070");
+ else{showSignedOut();setMode(false);$("email").value="";$("password").value=""}
+});
+
+async function checkSession(){
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(!error&&data.session)await showAccount(data.session);
+ else showSignedOut()
+}
 checkSession();
-supabaseClient.auth.onAuthStateChange((_event,session)=>{Promise.resolve().then(()=>showAccount(session))});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+ Promise.resolve().then(()=>showAccount(session))
+});
 </script>
 </body>
 </html>

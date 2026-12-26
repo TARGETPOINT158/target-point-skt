@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#090d16">
 <title>TARGET POINT | SKT</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
   --bg:#090d16;--card:#111927;--gold:#d6ad55;
@@ -15,24 +16,18 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;line-height:1.9;
-}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.9}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 .header{
-  position:sticky;top:0;z-index:1000;
-  background:#0d1420ee;border-bottom:1px solid var(--border);
-  padding:14px 6%;display:flex;align-items:center;
-  justify-content:space-between;backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:1000;background:#0d1420ee;
+  border-bottom:1px solid var(--border);padding:14px 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(12px)
 }
 .logo{font-size:23px;font-weight:bold;direction:ltr;color:var(--gold)}
 .logo span{color:white}
-#menu{
-  display:none;background:transparent;color:var(--gold);
-  border:0;font-size:29px;padding:0 8px;
-}
+#menu{display:none;background:transparent;color:var(--gold);border:0;font-size:29px;padding:0 8px}
 .links{display:flex;gap:25px;align-items:center}
 .links a{color:#ddd;font-size:14px}
 .links a:hover{color:var(--gold)}
@@ -41,19 +36,16 @@ button{font-family:inherit;cursor:pointer}
   justify-content:center;align-items:center;text-align:center;
   padding:70px 20px;
   background:radial-gradient(ellipse at top,#26334a 0%,#0b111d 55%,#090d16 100%);
-  border-bottom:1px solid var(--border);
+  border-bottom:1px solid var(--border)
 }
-.hero .tag{
-  color:var(--gold);border:1px solid #80652e;
-  padding:5px 17px;border-radius:30px;font-size:13px;margin-bottom:20px;
-}
+.hero .tag{color:var(--gold);border:1px solid #80652e;padding:5px 17px;border-radius:30px;font-size:13px;margin-bottom:20px}
 .hero h1{font-size:clamp(38px,8vw,70px);color:var(--light);direction:ltr}
 .hero h2{font-size:clamp(19px,4vw,27px);margin:10px 0;color:white}
 .hero p{max-width:650px;color:var(--muted);margin:12px 0 25px}
 .gold-btn,.auth-btn{
   display:inline-block;background:linear-gradient(120deg,#b88b36,#f1d58a);
   color:#101010;padding:11px 27px;border:0;border-radius:9px;
-  font-weight:bold;font-size:15px;
+  font-weight:bold;font-size:15px
 }
 .gold-btn:hover,.auth-btn:hover{filter:brightness(1.1)}
 section.content{max-width:1120px;margin:auto;padding:65px 22px}
@@ -64,63 +56,76 @@ section.content{max-width:1120px;margin:auto;padding:65px 22px}
 .card{
   background:linear-gradient(145deg,#151f30,#101723);
   border:1px solid var(--border);border-radius:15px;
-  padding:27px;text-align:center;transition:.25s;
+  padding:27px;text-align:center;transition:.25s
 }
 .card:hover{border-color:var(--gold);transform:translateY(-4px)}
 .card .symbol{font-size:32px;margin-bottom:10px}
 .card h3{color:var(--gold);margin-bottom:9px}
 .card p{color:var(--muted);font-size:14px}
-.market{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
-}
-.market div{
-  padding:20px;background:var(--card);border:1px solid var(--border);
-  border-radius:12px;text-align:center;
-}
+.market{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.market div{padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center}
 .market strong{display:block;color:var(--gold);font-size:20px}
 .market small{color:var(--muted)}
 .note{color:var(--muted);font-size:12px;text-align:center;margin-top:15px}
 .auth-wrap{max-width:490px;margin:auto}
-.auth-box{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:17px;padding:28px;
-}
+.auth-box{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:28px}
 .auth-box h2{text-align:center;color:var(--gold);margin-bottom:17px}
 .tabs{display:flex;gap:10px;margin-bottom:20px}
-.tabs button{
-  flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);
-  background:#0b111c;color:white;
-}
+.tabs button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);background:#0b111c;color:white}
 .tabs button.selected{background:var(--gold);color:#111}
 .auth-box input{
   width:100%;padding:14px;margin-bottom:13px;
   background:#090e18;border:1px solid var(--border);
-  border-radius:8px;color:white;font-size:15px;outline:none;
+  border-radius:8px;color:white;font-size:15px;outline:none
 }
 .auth-box input:focus{border-color:var(--gold)}
 .auth-btn{width:100%;margin-top:5px}
+.auth-btn:disabled{opacity:.6;cursor:wait}
 #message{text-align:center;margin-top:15px;font-size:14px;color:var(--gold)}
 #accountInfo{
   display:none;text-align:center;background:#101c2b;
-  border:1px solid var(--gold);padding:20px;border-radius:12px;
+  border:1px solid var(--gold);padding:20px;border-radius:12px
 }
-#accountInfo p{margin-bottom:12px;color:var(--light)}
-#logoutBtn{
-  background:#29364a;color:white;border:0;border-radius:8px;padding:10px 20px;
-}
+#accountInfo p{margin-bottom:12px;color:var(--light);overflow-wrap:anywhere}
+#logoutBtn{background:#29364a;color:white;border:0;border-radius:8px;padding:10px 20px}
 .contact{text-align:center}
 .contact a{color:var(--gold);direction:ltr;display:inline-block}
-footer{
-  border-top:1px solid var(--border);padding:25px;text-align:center;
-  color:var(--muted);background:#0d1420;font-size:13px;direction:ltr;
+footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted);background:#0d1420;font-size:13px;direction:ltr}
+
+/* Admin Dashboard */
+#adminPanel{
+  display:none;margin:30px auto;padding:22px;
+  background:#101c2b;border:1px solid var(--gold);
+  border-radius:16px
 }
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.admin-top h3{color:var(--gold)}
+.admin-count{color:var(--light);font-size:14px}
+.member-row{
+  padding:16px;margin:12px 0;background:#090d16;
+  border:1px solid var(--border);border-radius:10px;
+  overflow-wrap:anywhere
+}
+.member-row strong{color:var(--light)}
+.member-row p{color:var(--muted);font-size:13px}
+.member-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.member-actions button{
+  padding:8px 14px;border:0;border-radius:7px;
+  background:var(--gold);color:#111;font-weight:bold
+}
+.member-actions button.reject{background:#8b3434;color:white}
+.member-actions button:disabled{opacity:.5;cursor:wait}
+#adminMessage{color:var(--gold);margin:12px 0;text-align:center}
+#refreshMembers{width:auto;padding:9px 18px}
+.empty-members{text-align:center;color:var(--muted);padding:20px}
+
 @media(max-width:700px){
   #menu{display:block}
   .links{
     display:none;position:absolute;top:70px;right:12px;left:12px;
     background:#111927;border:1px solid var(--gold);
-    border-radius:12px;padding:15px;flex-direction:column;gap:12px;
-    align-items:stretch;
+    border-radius:12px;padding:15px;flex-direction:column;
+    gap:12px;align-items:stretch
   }
   .links.open{display:flex}
   .links a{padding:7px}
@@ -130,8 +135,8 @@ footer{
 }
 </style>
 </head>
-<body>
 
+<body>
 <header class="header">
   <div class="logo">TARGET <span>POINT</span></div>
   <button id="menu" type="button" aria-label="کردنەوەی مێنیو">☰</button>
@@ -150,10 +155,7 @@ footer{
   <div class="tag">فێربوون • شیکردنەوە • پەرەسەندن</div>
   <h1>TARGET POINT</h1>
   <h2>ڕێگایەکی نوێ بۆ تێگەیشتن لە بازاڕە داراییەکان</h2>
-  <p>
-    پلاتفۆرمێک بۆ فێربوونی بنەماکانی بازاڕ، فێرکاریی SMC
-    و بەدواداچوونی شیکردنەوەی بازاڕە داراییەکان.
-  </p>
+  <p>پلاتفۆرمێک بۆ فێربوونی بنەماکانی بازاڕ، فێرکاریی SMC و بەدواداچوونی شیکردنەوەی بازاڕە داراییەکان.</p>
   <a class="gold-btn" href="#account">دەستپێبکە</a>
 </section>
 
@@ -163,29 +165,14 @@ footer{
     <p>هەنگاو بە هەنگاو بەرەو زانیاریی زیاتر</p>
   </div>
   <div class="cards">
-    <div class="card">
-      <div class="symbol">📚</div>
-      <h3>فێرکاری SMC</h3>
-      <p>فێربوونی بنەما و شێوازەکانی شیکردنەوەی بازاڕ.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">📊</div>
-      <h3>شیکردنەوەی بازاڕ</h3>
-      <p>بینینی ئاڕاستە و هەڵسەنگاندنی دۆخی بازاڕە داراییەکان.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">🎯</div>
-      <h3>ئەندامێتی تایبەت</h3>
-      <p>دەستگەیشتن بە ناوەڕۆک و خزمەتگوزارییە تایبەتەکان.</p>
-    </div>
+    <div class="card"><div class="symbol">📚</div><h3>فێرکاری SMC</h3><p>فێربوونی بنەما و شێوازەکانی شیکردنەوەی بازاڕ.</p></div>
+    <div class="card"><div class="symbol">📊</div><h3>شیکردنەوەی بازاڕ</h3><p>بینینی ئاڕاستە و هەڵسەنگاندنی دۆخی بازاڕە داراییەکان.</p></div>
+    <div class="card"><div class="symbol">🎯</div><h3>ئەندامێتی تایبەت</h3><p>دەستگەیشتن بە ناوەڕۆک و خزمەتگوزارییە تایبەتەکان.</p></div>
   </div>
 </section>
 
 <section class="content" id="markets">
-  <div class="section-title">
-    <h2>بازاڕە داراییەکان</h2>
-    <p>شوێنێک بۆ فێربوون و بەدواداچوون</p>
-  </div>
+  <div class="section-title"><h2>بازاڕە داراییەکان</h2><p>شوێنێک بۆ فێربوون و بەدواداچوون</p></div>
   <div class="market">
     <div><strong>GOLD</strong><small>ئاڵتون</small></div>
     <div><strong>FOREX</strong><small>بازاڕی دراو</small></div>
@@ -195,34 +182,16 @@ footer{
 </section>
 
 <section class="content" id="method">
-  <div class="section-title">
-    <h2>ئامانجمان چییە؟</h2>
-    <p>زانیاری، فێربوون و بەڕێوەبردنی مەترسی</p>
-  </div>
+  <div class="section-title"><h2>ئامانجمان چییە؟</h2><p>زانیاری، فێربوون و بەڕێوەبردنی مەترسی</p></div>
   <div class="cards">
-    <div class="card">
-      <div class="symbol">🧠</div>
-      <h3>فێربوونی دروست</h3>
-      <p>تێگەیشتن لە بنەماکان پێش دەستکردن بە مامەڵەکردن.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">📈</div>
-      <h3>شیکردنەوە</h3>
-      <p>فێربوونی خوێندنەوەی جووڵەی نرخ و هەڵسەنگاندنی بازاڕ.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">🛡️</div>
-      <h3>پاراستنی سەرمایە</h3>
-      <p>گرنگیدان بە بەڕێوەبردنی مەترسی و ڕێگریکردن لە زیانی ناپێویست.</p>
-    </div>
+    <div class="card"><div class="symbol">🧠</div><h3>فێربوونی دروست</h3><p>تێگەیشتن لە بنەماکان پێش دەستکردن بە مامەڵەکردن.</p></div>
+    <div class="card"><div class="symbol">📈</div><h3>شیکردنەوە</h3><p>فێربوونی خوێندنەوەی جووڵەی نرخ و هەڵسەنگاندنی بازاڕ.</p></div>
+    <div class="card"><div class="symbol">🛡️</div><h3>پاراستنی سەرمایە</h3><p>گرنگیدان بە بەڕێوەبردنی مەترسی و ڕێگریکردن لە زیانی ناپێویست.</p></div>
   </div>
 </section>
 
 <section class="content" id="account">
-  <div class="section-title">
-    <h2>هەژماری ئەندام</h2>
-    <p>بە ئیمەیڵ و وشەی نهێنی خۆت بەژداربە</p>
-  </div>
+  <div class="section-title"><h2>هەژماری ئەندام</h2><p>بە ئیمەیڵ و وشەی نهێنی خۆت بەژداربە</p></div>
   <div class="auth-wrap">
     <div class="auth-box" id="authBox">
       <h2 id="formTitle">چوونەژوورەوە</h2>
@@ -235,8 +204,9 @@ footer{
         <input type="password" id="password" placeholder="وشەی نهێنی (لانیکەم ٨ پیت)" required minlength="8" autocomplete="current-password">
         <button class="auth-btn" id="submitBtn" type="submit">چوونەژوورەوە</button>
       </form>
-      <p id="message"></p>
+      <p id="message" role="status" aria-live="polite"></p>
     </div>
+
     <div id="accountInfo">
       <p id="welcome"></p>
       <button id="logoutBtn" type="button">چوونەدەرەوە</button>
@@ -244,34 +214,51 @@ footer{
   </div>
 </section>
 
-<section class="content contact" id="contact">
+<!-- Admin dashboard: only approved admins can see it -->
+<section class="content" id="adminPanel">
   <div class="section-title">
-    <h2>پەیوەندیمان پێوە بکە</h2>
-    <p>بۆ پرسیار و پێشنیارەکان</p>
+    <h2>داشبۆردی بەڕێوەبەر</h2>
+    <p>بەڕێوەبردنی ئەندامەکانی TARGET POINT</p>
   </div>
-  <a href="mailto:dlshadmerza07740880119@gmail.com">
-    dlshadmerza07740880119@gmail.com
-  </a>
+  <div class="admin-top">
+    <h3>لیستی ئەندامەکان</h3>
+    <button class="auth-btn" id="refreshMembers" type="button">نوێکردنەوەی لیست</button>
+  </div>
+  <p id="adminMessage" role="status" aria-live="polite"></p>
+  <div id="membersList"></div>
+</section>
+
+<section class="content contact" id="contact">
+  <div class="section-title"><h2>پەیوەندیمان پێوە بکە</h2><p>بۆ پرسیار و پێشنیارەکان</p></div>
+  <a href="mailto:dlshadmerza07740880119@gmail.com">dlshadmerza07740880119@gmail.com</a>
 </section>
 </main>
 
-<footer>
-  TARGET POINT © 2026 — All Rights Reserved
-</footer>
+<footer>TARGET POINT © 2026 — All Rights Reserved</footer>
 
 <script>
+"use strict";
+
 const SUPABASE_URL = "https://baklysdiwclrcintprqz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KJiFyNrzyw7GG_wweEK8EA_rYOWw-2D";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+/* Mobile menu */
 const menu = document.getElementById("menu");
 const links = document.getElementById("links");
-menu.addEventListener("click", () => links.classList.toggle("open"));
+
+menu.addEventListener("click", () => {
+  links.classList.toggle("open");
+});
+
 links.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => links.classList.remove("open"));
 });
 
+/* Authentication */
 let signupMode = false;
+let currentUserId = null;
+
 const form = document.getElementById("authForm");
 const message = document.getElementById("message");
 const submitBtn = document.getElementById("submitBtn");
@@ -294,21 +281,157 @@ function setMode(isSignup) {
   passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
   showMessage("");
 }
+
 loginTab.addEventListener("click", () => setMode(false));
 signupTab.addEventListener("click", () => setMode(true));
 
-function showAccount(session) {
-  const signedIn = !!session;
-  document.getElementById("authBox").style.display = signedIn ? "none" : "block";
-  document.getElementById("accountInfo").style.display = signedIn ? "block" : "none";
-  if (signedIn) {
-    document.getElementById("welcome").textContent =
-      "بەخێربێیت بۆ TARGET POINT — " + session.user.email;
+function showSignedOut() {
+  currentUserId = null;
+  document.getElementById("authBox").style.display = "block";
+  document.getElementById("accountInfo").style.display = "none";
+  document.getElementById("adminPanel").style.display = "none";
+}
+
+async function showAccount(session) {
+  if (!session) {
+    showSignedOut();
+    return;
+  }
+
+  currentUserId = session.user.id;
+  document.getElementById("authBox").style.display = "none";
+  document.getElementById("accountInfo").style.display = "block";
+  document.getElementById("adminPanel").style.display = "none";
+
+  document.getElementById("welcome").textContent =
+    "بەخێربێیت بۆ TARGET POINT — " + session.user.email;
+
+  /* Read only the signed-in user's own role and status */
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("role,status")
+    .eq("id", session.user.id)
+    .single();
+
+  if (currentUserId !== session.user.id) return;
+
+  if (error) {
+    console.error("Profile check:", error.message);
+    return;
+  }
+
+  if (profile.role === "admin" && profile.status === "approved") {
+    document.getElementById("adminPanel").style.display = "block";
+    await loadMembers();
   }
 }
 
-form.addEventListener("submit", async (event) => {
+/* Admin member list is fetched through the protected database function */
+async function loadMembers() {
+  const list = document.getElementById("membersList");
+  const info = document.getElementById("adminMessage");
+
+  list.replaceChildren();
+  info.textContent = "تکایە چاوەڕێ بکە...";
+
+  const { data, error } = await supabaseClient.rpc("admin_list_members");
+
+  if (error) {
+    info.textContent = "هەڵە لە وەرگرتنی لیست: " + error.message;
+    return;
+  }
+
+  info.textContent = "ژمارەی ئەندامەکان: " + data.length;
+
+  if (!data.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-members";
+    empty.textContent = "هیچ ئەندامێک نەدۆزرایەوە.";
+    list.append(empty);
+    return;
+  }
+
+  data.forEach(member => {
+    const card = document.createElement("div");
+    card.className = "member-row";
+
+    const email = document.createElement("strong");
+    email.textContent = member.email || "ئیمەیڵ بەردەست نییە";
+
+    const status = document.createElement("p");
+    status.textContent = "دۆخ: " + member.status;
+
+    const role = document.createElement("p");
+    role.textContent = "ڕۆڵ: " + member.role;
+
+    const created = document.createElement("p");
+    created.textContent = member.created_at
+      ? "بەرواری دروستکردن: " + new Date(member.created_at).toLocaleDateString()
+      : "";
+
+    card.append(email, status, role, created);
+
+    if (member.role !== "admin") {
+      const actions = document.createElement("div");
+      actions.className = "member-actions";
+
+      const approve = document.createElement("button");
+      approve.type = "button";
+      approve.textContent = "پەسەندکردن";
+      approve.addEventListener("click", () =>
+        changeMemberStatus(member.id, "approved", approve, reject)
+      );
+
+      const reject = document.createElement("button");
+      reject.type = "button";
+      reject.className = "reject";
+      reject.textContent = "ڕەتکردنەوە";
+      reject.addEventListener("click", () =>
+        changeMemberStatus(member.id, "rejected", approve, reject)
+      );
+
+      actions.append(approve, reject);
+      card.append(actions);
+    }
+
+    list.append(card);
+  });
+}
+
+async function changeMemberStatus(userId, status, approveButton, rejectButton) {
+  if (!currentUserId) return;
+
+  const info = document.getElementById("adminMessage");
+  approveButton.disabled = true;
+  rejectButton.disabled = true;
+  info.textContent = "تکایە چاوەڕێ بکە...";
+
+  const { error } = await supabaseClient.rpc(
+    "admin_update_member_status",
+    {
+      p_user_id: userId,
+      p_status: status
+    }
+  );
+
+  approveButton.disabled = false;
+  rejectButton.disabled = false;
+
+  if (error) {
+    info.textContent = "هەڵە: " + error.message;
+    return;
+  }
+
+  info.textContent = "دۆخی ئەندام نوێکرایەوە.";
+  await loadMembers();
+}
+
+document.getElementById("refreshMembers").addEventListener("click", loadMembers);
+
+/* Sign up and login */
+form.addEventListener("submit", async event => {
   event.preventDefault();
+
   const email = document.getElementById("email").value.trim();
   const password = passwordInput.value;
 
@@ -329,11 +452,12 @@ form.addEventListener("submit", async (event) => {
           emailRedirectTo: "https://targetpoint158.github.io/target-point-skt/"
         }
       });
+
       if (error) throw error;
 
       if (data.session) {
         showMessage("هەژمارەکەت دروست بوو.");
-        showAccount(data.session);
+        await showAccount(data.session);
       } else {
         showMessage("تۆمارکردنت سەرکەوتوو بوو. تکایە ئیمەیڵەکەت بپشکنە و پشتڕاستی بکەرەوە.");
       }
@@ -342,8 +466,10 @@ form.addEventListener("submit", async (event) => {
         email,
         password
       });
+
       if (error) throw error;
-      showAccount(data.session);
+      await showAccount(data.session);
+      showMessage("");
     }
   } catch (error) {
     showMessage("هەڵە: " + error.message, "#ff7070");
@@ -352,26 +478,30 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+/* Sign out */
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
+
   if (error) {
     showMessage("هەڵە لە چوونەدەرەوە: " + error.message, "#ff7070");
   } else {
-    showAccount(null);
+    showSignedOut();
     setMode(false);
     document.getElementById("email").value = "";
     passwordInput.value = "";
   }
 });
 
+/* Restore the existing login session */
 async function checkSession() {
   const { data, error } = await supabaseClient.auth.getSession();
-  if (!error) showAccount(data.session);
+  if (!error && data.session) await showAccount(data.session);
 }
 checkSession();
 
+/* Handle login/logout changes without blocking the auth callback */
 supabaseClient.auth.onAuthStateChange((_event, session) => {
-  showAccount(session);
+  Promise.resolve().then(() => showAccount(session));
 });
 </script>
 </body>

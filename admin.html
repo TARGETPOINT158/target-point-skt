@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
@@ -6,109 +5,210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TARGET POINT | Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#080d17;--card:#121c2b;--gold:#d6ad55;--text:#f4f4f4;--muted:#aab3c2}
+:root{
+  --bg:#080d17;
+  --card:#121c2b;
+  --gold:#d6ad55;
+  --text:#f4f4f4;
+  --muted:#aab3c2;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.8}
-header{background:#101827;padding:18px;border-bottom:1px solid #30394a;display:flex;justify-content:space-between;align-items:center}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+header{
+  background:#101827;
+  padding:18px;
+  border-bottom:1px solid #30394a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
 h1,h2,h3{color:var(--gold)}
 header h2{margin:0;font-size:20px}
 main{max-width:1000px;margin:auto;padding:20px}
-.card{background:var(--card);border:1px solid #30394a;border-radius:14px;padding:18px;margin:18px 0}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;background:#080d17;color:white;border:1px solid #394456;border-radius:8px;font-size:15px}
+.card{
+  background:var(--card);
+  border:1px solid #30394a;
+  border-radius:14px;
+  padding:18px;
+  margin:18px 0;
+}
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  margin:7px 0 14px;
+  background:#080d17;
+  color:white;
+  border:1px solid #394456;
+  border-radius:8px;
+  font-size:15px;
+}
 textarea{min-height:85px}
-button{border:0;border-radius:8px;padding:11px 16px;margin:4px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
+button{
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  margin:4px;
+  background:var(--gold);
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#344054;color:white}
 .danger{background:#a63b3b;color:white}
-.item{border-bottom:1px solid #30394a;padding:13px 0}
+.item{
+  border-bottom:1px solid #30394a;
+  padding:16px 0;
+}
 .small{font-size:13px;color:var(--muted)}
-#message{color:var(--gold);white-space:pre-wrap}
-.hidden{display:none}
+#message{
+  color:var(--gold);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.hidden{display:none!important}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1}
 a{color:var(--gold)}
+.lesson-item{
+  background:#080d17;
+  border:1px solid #30394a;
+  border-radius:8px;
+  padding:12px;
+  margin:8px 0;
+}
+hr{border:0;border-top:1px solid #30394a;margin:18px 0}
 </style>
 </head>
+
 <body>
 
 <header>
-<h2>TARGET POINT | ADMIN</h2>
-<button class="secondary" id="logoutBtn">چوونەدەرەوە</button>
+  <h2>TARGET POINT | ADMIN</h2>
+  <button class="secondary" id="logoutBtn">چوونەدەرەوە</button>
 </header>
 
 <main>
+
 <p id="message">تکایە چاوەڕێ بکە...</p>
 
 <section id="loginBox" class="card hidden">
-<h2>چوونەژوورەوەی ئەدمین</h2>
-<input id="email" type="email" placeholder="ئیمەیڵ">
-<input id="password" type="password" placeholder="وشەی نهێنی">
-<button id="loginBtn">چوونەژوورەوە</button>
+  <h2>چوونەژوورەوەی ئەدمین</h2>
+  <label>ئیمەیڵ</label>
+  <input id="email" type="email" placeholder="ئیمەیڵ">
+  <label>وشەی نهێنی</label>
+  <input id="password" type="password" placeholder="وشەی نهێنی">
+  <button id="loginBtn">چوونەژوورەوە</button>
 </section>
 
 <div id="dashboard" class="hidden">
 
-<section class="card">
-<h2>بەڕێوەبردنی ئەندامەکان</h2>
-<button id="refreshMembers" class="secondary">نوێکردنەوەی لیست</button>
-<div id="membersList"></div>
-</section>
+  <!-- MEMBERS -->
 
-<section class="card">
-<h2>زیادکردنی کۆرسی نوێ</h2>
-<label>ناوی کۆرس</label>
-<input id="courseTitle" placeholder="بۆ نموونە: SMC PRO">
-<label>وەسفی کۆرس</label>
-<textarea id="courseDescription" placeholder="وەسفی کۆرس..."></textarea>
-<label>لینکی وێنەی کۆرس (ئارەزوومەندانە)</label>
-<input id="courseImage" placeholder="https://...">
-<label>بڵاوکردنەوە</label>
-<select id="coursePublished">
-<option value="false">بڵاونەکراوەتەوە</option>
-<option value="true">بڵاوکراوەتەوە</option>
-</select>
-<button id="addCourse">زیادکردنی کۆرس</button>
-</section>
+  <section class="card">
+    <h2>بەڕێوەبردنی ئەندامەکان</h2>
+    <button id="refreshMembers" class="secondary">
+      نوێکردنەوەی لیست
+    </button>
+    <div id="membersList"></div>
+  </section>
 
-<section class="card">
-<h2>کۆرسەکان و وانەکان</h2>
-<button id="refreshCourses" class="secondary">نوێکردنەوەی کۆرسەکان</button>
-<div id="coursesList"></div>
-</section>
+  <!-- ADD COURSE -->
 
-<section class="card hidden" id="lessonBox">
-<h2>زیادکردنی وانە</h2>
-<p id="selectedCourse" class="small"></p>
-<label>ناوی وانە</label>
-<input id="lessonTitle" placeholder="ناوی وانە">
-<label>وەسفی وانە</label>
-<textarea id="lessonDescription" placeholder="وەسفی وانە..."></textarea>
-<label>لینکی ڤیدیۆ</label>
-<input id="lessonVideo" placeholder="https://...">
-<label>لینکی فایل (ئارەزوومەندانە)</label>
-<input id="lessonFile" placeholder="https://...">
-<label>ڕیزبەندی وانە</label>
-<input id="lessonOrder" type="number" min="1" value="1">
-<label>بڵاوکردنەوە</label>
-<select id="lessonPublished">
-<option value="false">بڵاونەکراوەتەوە</option>
-<option value="true">بڵاوکراوەتەوە</option>
-</select>
-<button id="addLesson">زیادکردنی وانە</button>
-<button id="closeLesson" class="secondary">داخستن</button>
-</section>
+  <section class="card">
+    <h2>زیادکردنی کۆرسی نوێ</h2>
+
+    <label>ناوی کۆرس</label>
+    <input id="courseTitle" placeholder="بۆ نموونە: SMC PRO">
+
+    <label>وەسفی کۆرس</label>
+    <textarea id="courseDescription" placeholder="وەسفی کۆرس..."></textarea>
+
+    <label>لینکی وێنەی کۆرس (ئارەزوومەندانە)</label>
+    <input id="courseImage" placeholder="https://...">
+
+    <label>بڵاوکردنەوە</label>
+    <select id="coursePublished">
+      <option value="false">بڵاونەکراوەتەوە</option>
+      <option value="true">بڵاوکراوەتەوە</option>
+    </select>
+
+    <button id="addCourse">زیادکردنی کۆرس</button>
+  </section>
+
+  <!-- COURSES AND LESSONS -->
+
+  <section class="card">
+    <h2>کۆرسەکان و وانەکان</h2>
+
+    <button id="refreshCourses" class="secondary">
+      نوێکردنەوەی کۆرسەکان
+    </button>
+
+    <div id="coursesList"></div>
+  </section>
+
+  <!-- ADD LESSON -->
+
+  <section class="card hidden" id="lessonBox">
+    <h2>زیادکردنی وانە</h2>
+
+    <p id="selectedCourse" class="small"></p>
+
+    <label>ناوی وانە</label>
+    <input id="lessonTitle" placeholder="ناوی وانە">
+
+    <label>وەسفی وانە</label>
+    <textarea id="lessonDescription" placeholder="وەسفی وانە..."></textarea>
+
+    <label>لینکی ڤیدیۆ</label>
+    <input id="lessonVideo" placeholder="https://...">
+
+    <label>لینکی فایل (ئارەزوومەندانە)</label>
+    <input id="lessonFile" placeholder="https://...">
+
+    <label>ڕیزبەندی وانە</label>
+    <input id="lessonOrder" type="number" min="1" value="1">
+
+    <label>بڵاوکردنەوە</label>
+    <select id="lessonPublished">
+      <option value="false">بڵاونەکراوەتەوە</option>
+      <option value="true">بڵاوکراوەتەوە</option>
+    </select>
+
+    <button id="addLesson">زیادکردنی وانە</button>
+    <button id="closeLesson" class="secondary">داخستن</button>
+  </section>
 
 </div>
 </main>
 
 <script>
-const SUPABASE_URL = "https://baklysdiwclrcintprqz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_KJiFyNrzyw7GG_wweEK8EA_rYOWw-2D";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL =
+  "https://baklysdiwclrcintprqz.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_KJiFyNrzyw7GG_wweEK8EA_rYOWw-2D";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 const $ = id => document.getElementById(id);
+
 let selectedCourseId = null;
+let busy = false;
 
 function message(text){
   $("message").textContent = text;
@@ -116,15 +216,34 @@ function message(text){
 
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
+function validURL(value){
+  if(!value) return true;
+
+  try{
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  }catch{
+    return false;
+  }
+}
+
+// AUTHENTICATION
+
 async function checkAdmin(){
+
   $("dashboard").classList.add("hidden");
   $("loginBox").classList.add("hidden");
 
-  const {data:{session},error} = await db.auth.getSession();
+  const {data:{session},error} =
+    await db.auth.getSession();
 
   if(error || !session){
     $("loginBox").classList.remove("hidden");
@@ -138,198 +257,440 @@ async function checkAdmin(){
     .eq("id",session.user.id)
     .maybeSingle();
 
-  if(profileError || !profile || profile.role !== "admin" || profile.status !== "approved"){
+  if(profileError){
+    message("هەڵە لە پشکنینی هەژمار: "+profileError.message);
+    return;
+  }
+
+  if(
+    !profile ||
+    profile.role !== "admin" ||
+    profile.status !== "approved"
+  ){
     message("دەستگەیشتنت بۆ داشبۆردی ئەدمین ڕێگەپێدراو نییە.");
     return;
   }
 
   $("dashboard").classList.remove("hidden");
+
   message("بەخێربێیت بۆ داشبۆردی ئەدمین.");
+
   await loadMembers();
   await loadCourses();
 }
 
+// LOGIN
+
 $("loginBtn").addEventListener("click",async()=>{
-  const email=$("email").value.trim();
-  const password=$("password").value;
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
   if(!email || !password){
     message("ئیمەیڵ و وشەی نهێنی پڕبکەرەوە.");
     return;
   }
 
-  $("loginBtn").disabled=true;
+  $("loginBtn").disabled = true;
   message("چاوەڕێ بکە...");
-  const {error}=await db.auth.signInWithPassword({email,password});
-  $("loginBtn").disabled=false;
 
-  if(error){message("هەڵە: "+error.message);return;}
+  const {error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  $("loginBtn").disabled = false;
+
+  if(error){
+    message("هەڵە: "+error.message);
+    return;
+  }
+
   await checkAdmin();
 });
+
+// LOGOUT
 
 $("logoutBtn").addEventListener("click",async()=>{
   await db.auth.signOut();
   location.reload();
 });
 
+// MEMBERS
+
 async function loadMembers(){
-  $("membersList").textContent="چاوەڕێ بکە...";
-  const {data,error}=await db.rpc("admin_list_members");
+
+  $("membersList").textContent = "چاوەڕێ بکە...";
+
+  const {data,error} = await db.rpc("admin_list_members");
 
   if(error){
-    $("membersList").textContent="هەڵە لە هێنانی ئەندامەکان: "+error.message;
+    $("membersList").textContent =
+      "هەڵە لە هێنانی ئەندامەکان: "+error.message;
     return;
   }
 
   if(!data || !data.length){
-    $("membersList").textContent="هیچ ئەندامێک نەدۆزرایەوە.";
+    $("membersList").textContent =
+      "هیچ ئەندامێک نەدۆزرایەوە.";
     return;
   }
 
-  $("membersList").innerHTML=data.map(m=>`
+  $("membersList").innerHTML = data.map(m=>`
     <div class="item">
       <b>${escapeHTML(m.email || "بێ ئیمەیڵ")}</b>
-      <div class="small">ڕۆڵ: ${escapeHTML(m.role)} | دۆخ: ${escapeHTML(m.status)}</div>
+
+      <div class="small">
+        ڕۆڵ: ${escapeHTML(m.role)}
+        |
+        دۆخ: ${escapeHTML(m.status)}
+      </div>
+
       <div class="row">
-        <button data-user="${escapeHTML(m.id)}" data-status="approved">پەسەندکردن</button>
-        <button class="secondary" data-user="${escapeHTML(m.id)}" data-status="pending">چاوەڕوان</button>
-        <button class="danger" data-user="${escapeHTML(m.id)}" data-status="rejected">ڕەتکردنەوە</button>
+        <button data-user="${escapeHTML(m.id)}"
+          data-status="approved">
+          پەسەندکردن
+        </button>
+
+        <button class="secondary"
+          data-user="${escapeHTML(m.id)}"
+          data-status="pending">
+          چاوەڕوان
+        </button>
+
+        <button class="danger"
+          data-user="${escapeHTML(m.id)}"
+          data-status="rejected">
+          ڕەتکردنەوە
+        </button>
       </div>
     </div>
   `).join("");
 
-  $("membersList").querySelectorAll("button[data-user]").forEach(btn=>{
-    btn.addEventListener("click",()=>updateMember(btn.dataset.user,btn.dataset.status));
-  });
+  $("membersList").querySelectorAll("button[data-user]")
+    .forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        updateMember(
+          btn.dataset.user,
+          btn.dataset.status
+        );
+      });
+    });
 }
 
 async function updateMember(userId,status){
-  if(!confirm("دڵنیایت لە گۆڕینی دۆخی ئەم ئەندامە؟"))return;
+
+  if(!confirm("دڵنیایت لە گۆڕینی دۆخی ئەم ئەندامە؟"))
+    return;
 
   message("دۆخی ئەندامەکە دەگۆڕدرێت...");
-  const {data,error}=await db.rpc("admin_update_member_status",{
-    p_user_id:userId,
-    p_status:status
-  });
 
-  if(error){message("هەڵە: "+error.message);return;}
-  message(data ? "دۆخی ئەندامەکە گۆڕدرا." : "هیچ گۆڕانکارییەک نەکرا.");
+  const {data,error} = await db.rpc(
+    "admin_update_member_status",
+    {
+      p_user_id:userId,
+      p_status:status
+    }
+  );
+
+  if(error){
+    message("هەڵە: "+error.message);
+    return;
+  }
+
+  message(
+    data
+      ? "دۆخی ئەندامەکە گۆڕدرا."
+      : "هیچ گۆڕانکارییەک نەکرا."
+  );
+
   await loadMembers();
 }
 
-$("addCourse").addEventListener("click",async()=>{
-  const title=$("courseTitle").value.trim();
-  if(!title){message("ناوی کۆرس بنووسە.");return;}
+// ADD COURSE
 
-  const {error}=await db.from("courses").insert({
+$("addCourse").addEventListener("click",async()=>{
+
+  const title = $("courseTitle").value.trim();
+  const description = $("courseDescription").value.trim();
+  const imageUrl = $("courseImage").value.trim();
+
+  if(!title){
+    message("ناوی کۆرس بنووسە.");
+    return;
+  }
+
+  if(!validURL(imageUrl)){
+    message("لینکی وێنە دروست نییە.");
+    return;
+  }
+
+  $("addCourse").disabled = true;
+  message("کۆرسەکە زیاد دەکرێت...");
+
+  const {error} = await db.from("courses").insert({
     title,
-    description:$("courseDescription").value.trim() || null,
-    image_url:$("courseImage").value.trim() || null,
-    is_published:$("coursePublished").value==="true"
+    description:description || null,
+    image_url:imageUrl || null,
+    is_published:$("coursePublished").value === "true"
   });
 
-  if(error){message("هەڵە لە زیادکردنی کۆرس: "+error.message);return;}
+  $("addCourse").disabled = false;
+
+  if(error){
+    message("هەڵە لە زیادکردنی کۆرس: "+error.message);
+    return;
+  }
 
   message("کۆرسەکە بە سەرکەوتوویی زیادکرا.");
-  $("courseTitle").value="";
-  $("courseDescription").value="";
-  $("courseImage").value="";
+
+  $("courseTitle").value = "";
+  $("courseDescription").value = "";
+  $("courseImage").value = "";
+
   await loadCourses();
 });
 
+// LOAD COURSES AND THEIR LESSONS
+
 async function loadCourses(){
-  $("coursesList").textContent="چاوەڕێ بکە...";
-  const {data,error}=await db.from("courses")
+
+  $("coursesList").textContent = "چاوەڕێ بکە...";
+
+  const {data:courses,error} = await db
+    .from("courses")
     .select("id,title,description,is_published,created_at")
     .order("created_at",{ascending:false});
 
   if(error){
-    $("coursesList").textContent="هەڵە لە هێنانی کۆرسەکان: "+error.message;
+    $("coursesList").textContent =
+      "هەڵە لە هێنانی کۆرسەکان: "+error.message;
     return;
   }
 
-  if(!data || !data.length){
-    $("coursesList").textContent="هێشتا هیچ کۆرسێک زیاد نەکراوە.";
+  if(!courses || !courses.length){
+    $("coursesList").textContent =
+      "هێشتا هیچ کۆرسێک زیاد نەکراوە.";
     return;
   }
 
-  $("coursesList").innerHTML=data.map(c=>`
-    <div class="item">
-      <b>${escapeHTML(c.title)}</b>
-      <div class="small">${c.is_published ? "بڵاوکراوەتەوە" : "بڵاونەکراوەتەوە"}</div>
-      <p>${escapeHTML(c.description || "")}</p>
-      <button data-course="${escapeHTML(c.id)}" data-published="${!c.is_published}">
-        ${c.is_published ? "شارندنەوە" : "بڵاوکردنەوە"}
-      </button>
-      <button class="secondary" data-lesson="${escapeHTML(c.id)}" data-title="${escapeHTML(c.title)}">
-        زیادکردنی وانە
-      </button>
-    </div>
-  `).join("");
+  const {data:lessons,error:lessonError} = await db
+    .from("lessons")
+    .select("id,course_id,title,description,is_published,lesson_order")
+    .order("lesson_order",{ascending:true});
 
-  $("coursesList").querySelectorAll("[data-course]").forEach(btn=>{
-    btn.addEventListener("click",()=>toggleCourse(btn.dataset.course,btn.dataset.published==="true"));
-  });
+  if(lessonError){
+    $("coursesList").textContent =
+      "هەڵە لە هێنانی وانەکان: "+lessonError.message;
+    return;
+  }
 
-  $("coursesList").querySelectorAll("[data-lesson]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      selectedCourseId=btn.dataset.lesson;
-      $("selectedCourse").textContent="کۆرس: "+btn.dataset.title;
-      $("lessonBox").classList.remove("hidden");
-      window.scrollTo({top:$("lessonBox").offsetTop,behavior:"smooth"});
+  $("coursesList").innerHTML = courses.map(c=>{
+
+    const courseLessons = (lessons || [])
+      .filter(l=>l.course_id === c.id);
+
+    return `
+      <div class="item">
+
+        <h3>${escapeHTML(c.title)}</h3>
+
+        <div class="small">
+          ${c.is_published
+            ? "بڵاوکراوەتەوە"
+            : "بڵاونەکراوەتەوە"}
+        </div>
+
+        <p>${escapeHTML(c.description || "")}</p>
+
+        <h3>وانەکانی ئەم کۆرسە</h3>
+
+        ${
+          courseLessons.length
+          ? courseLessons.map(l=>`
+            <div class="lesson-item">
+              <b>
+                ${Number(l.lesson_order) || 1}.
+                ${escapeHTML(l.title)}
+              </b>
+
+              <div class="small">
+                ${l.is_published
+                  ? "بڵاوکراوەتەوە"
+                  : "بڵاونەکراوەتەوە"}
+              </div>
+
+              <div class="small">
+                ${escapeHTML(l.description || "")}
+              </div>
+            </div>
+          `).join("")
+          : '<div class="small">هێشتا وانەیەک زیاد نەکراوە.</div>'
+        }
+
+        <hr>
+
+        <button
+          data-course="${escapeHTML(c.id)}"
+          data-published="${!c.is_published}">
+          ${c.is_published ? "شارندنەوە" : "بڵاوکردنەوە"}
+        </button>
+
+        <button
+          class="secondary"
+          data-lesson="${escapeHTML(c.id)}"
+          data-title="${escapeHTML(c.title)}">
+          زیادکردنی وانە
+        </button>
+
+      </div>
+    `;
+  }).join("");
+
+  // COURSE PUBLISH BUTTONS
+
+  $("coursesList").querySelectorAll("[data-course]")
+    .forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        toggleCourse(
+          btn.dataset.course,
+          btn.dataset.published === "true"
+        );
+      });
     });
-  });
+
+  // ADD LESSON BUTTONS
+
+  $("coursesList").querySelectorAll("[data-lesson]")
+    .forEach(btn=>{
+      btn.addEventListener("click",()=>{
+
+        selectedCourseId = btn.dataset.lesson;
+
+        $("selectedCourse").textContent =
+          "کۆرس: "+btn.dataset.title;
+
+        $("lessonBox").classList.remove("hidden");
+
+        window.scrollTo({
+          top:$("lessonBox").offsetTop,
+          behavior:"smooth"
+        });
+      });
+    });
 }
 
+// CHANGE COURSE PUBLISH STATUS
+
 async function toggleCourse(id,published){
-  const {error}=await db.from("courses")
+
+  const {error} = await db
+    .from("courses")
     .update({is_published:published})
     .eq("id",id);
 
-  if(error){message("هەڵە: "+error.message);return;}
+  if(error){
+    message("هەڵە: "+error.message);
+    return;
+  }
+
   message("دۆخی کۆرسەکە نوێکرایەوە.");
+
   await loadCourses();
 }
 
+// ADD LESSON
+
 $("addLesson").addEventListener("click",async()=>{
-  if(!selectedCourseId)return;
 
-  const title=$("lessonTitle").value.trim();
-  if(!title){message("ناوی وانە بنووسە.");return;}
+  if(!selectedCourseId){
+    message("سەرەتا کۆرسێک هەڵبژێرە.");
+    return;
+  }
 
-  const {error}=await db.from("lessons").insert({
+  const title = $("lessonTitle").value.trim();
+  const videoUrl = $("lessonVideo").value.trim();
+  const fileUrl = $("lessonFile").value.trim();
+
+  if(!title){
+    message("ناوی وانە بنووسە.");
+    return;
+  }
+
+  if(!validURL(videoUrl) || !validURL(fileUrl)){
+    message("لینکی ڤیدیۆ یان فایل دروست نییە.");
+    return;
+  }
+
+  $("addLesson").disabled = true;
+  message("وانەکە زیاد دەکرێت...");
+
+  const {error} = await db.from("lessons").insert({
+
     course_id:selectedCourseId,
+
     title,
-    description:$("lessonDescription").value.trim() || null,
-    video_url:$("lessonVideo").value.trim() || null,
-    file_url:$("lessonFile").value.trim() || null,
-    lesson_order:Math.max(1,Number($("lessonOrder").value)||1),
-    is_published:$("lessonPublished").value==="true"
+
+    description:
+      $("lessonDescription").value.trim() || null,
+
+    video_url:videoUrl || null,
+
+    file_url:fileUrl || null,
+
+    lesson_order:
+      Math.max(1,Number($("lessonOrder").value) || 1),
+
+    is_published:
+      $("lessonPublished").value === "true"
+
   });
 
-  if(error){message("هەڵە لە زیادکردنی وانە: "+error.message);return;}
+  $("addLesson").disabled = false;
+
+  if(error){
+    message("هەڵە لە زیادکردنی وانە: "+error.message);
+    return;
+  }
 
   message("وانەکە بە سەرکەوتوویی زیادکرا.");
-  $("lessonTitle").value="";
-  $("lessonDescription").value="";
-  $("lessonVideo").value="";
-  $("lessonFile").value="";
-  $("lessonOrder").value="1";
+
+  $("lessonTitle").value = "";
+  $("lessonDescription").value = "";
+  $("lessonVideo").value = "";
+  $("lessonFile").value = "";
+  $("lessonOrder").value = "1";
+
+  // Refresh course and lesson list immediately
+  await loadCourses();
 });
+
+// CLOSE LESSON FORM
 
 $("closeLesson").addEventListener("click",()=>{
   $("lessonBox").classList.add("hidden");
-  selectedCourseId=null;
+  selectedCourseId = null;
 });
+
+// REFRESH BUTTONS
 
 $("refreshMembers").addEventListener("click",loadMembers);
 $("refreshCourses").addEventListener("click",loadCourses);
 
-db.auth.onAuthStateChange(()=>{
-  setTimeout(checkAdmin,0);
+// AUTH STATE
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event === "SIGNED_OUT"){
+    $("dashboard").classList.add("hidden");
+    $("loginBox").classList.remove("hidden");
+    message("چوونەدەرەوە سەرکەوتوو بوو.");
+  }
 });
+
+// START
 
 checkAdmin();
 </script>
+
 </body>
 </html>

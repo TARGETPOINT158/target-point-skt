@@ -92,6 +92,41 @@ section.content{max-width:1120px;margin:auto;padding:65px 22px}
 .contact a{color:var(--gold);direction:ltr;display:inline-block}
 footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted);background:#0d1420;font-size:13px;direction:ltr}
 
+/* Courses */
+#coursesSection{display:none}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.course-card{
+  background:linear-gradient(145deg,#151f30,#101723);
+  border:1px solid var(--border);border-radius:15px;
+  overflow:hidden;transition:.2s
+}
+.course-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.course-image{width:100%;height:165px;object-fit:cover;background:#182337;display:block}
+.course-body{padding:20px}
+.course-body h3{color:var(--gold);margin-bottom:8px}
+.course-body p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.course-body button,.lesson-item button{
+  border:0;border-radius:8px;background:var(--gold);
+  color:#111;padding:9px 17px;font-weight:bold
+}
+#courseMessage,#lessonMessage{color:var(--muted);text-align:center;margin:15px 0}
+#lessonsArea{
+  display:none;margin-top:35px;padding:22px;
+  background:#101c2b;border:1px solid var(--gold);border-radius:15px
+}
+#lessonsTitle{color:var(--light);text-align:center;margin-bottom:18px}
+.lesson-item{
+  padding:15px;margin:12px 0;background:#090d16;
+  border:1px solid var(--border);border-radius:10px
+}
+.lesson-item h4{color:var(--gold);margin-bottom:6px}
+.lesson-item p{color:var(--muted);font-size:14px;margin-bottom:10px}
+.video-frame{
+  width:100%;aspect-ratio:16/9;border:0;border-radius:12px;
+  margin-top:14px;background:#000
+}
+.video-link{display:inline-block;color:var(--gold);margin-top:10px;text-decoration:underline}
+
 /* Admin Dashboard */
 #adminPanel{
   display:none;margin:30px auto;padding:22px;
@@ -100,7 +135,6 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 }
 .admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .admin-top h3{color:var(--gold)}
-.admin-count{color:var(--light);font-size:14px}
 .member-row{
   padding:16px;margin:12px 0;background:#090d16;
   border:1px solid var(--border);border-radius:10px;
@@ -129,7 +163,7 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
   }
   .links.open{display:flex}
   .links a{padding:7px}
-  .cards,.market{grid-template-columns:1fr}
+  .cards,.market,.course-grid{grid-template-columns:1fr}
   .hero{min-height:490px}
   section.content{padding:48px 16px}
 }
@@ -143,6 +177,7 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
   <nav class="links" id="links">
     <a href="#home">سەرەتا</a>
     <a href="#services">خزمەتگوزارییەکان</a>
+    <a href="#coursesSection">کۆرسەکان</a>
     <a href="#markets">بازاڕەکان</a>
     <a href="#method">شێوازی کار</a>
     <a href="#account">هەژمار</a>
@@ -168,6 +203,21 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
     <div class="card"><div class="symbol">📚</div><h3>فێرکاری SMC</h3><p>فێربوونی بنەما و شێوازەکانی شیکردنەوەی بازاڕ.</p></div>
     <div class="card"><div class="symbol">📊</div><h3>شیکردنەوەی بازاڕ</h3><p>بینینی ئاڕاستە و هەڵسەنگاندنی دۆخی بازاڕە داراییەکان.</p></div>
     <div class="card"><div class="symbol">🎯</div><h3>ئەندامێتی تایبەت</h3><p>دەستگەیشتن بە ناوەڕۆک و خزمەتگوزارییە تایبەتەکان.</p></div>
+  </div>
+</section>
+
+<!-- Member courses -->
+<section class="content" id="coursesSection">
+  <div class="section-title">
+    <h2>کۆرسەکانی TARGET POINT</h2>
+    <p>کۆرس و وانە بڵاوکراوەکان</p>
+  </div>
+  <p id="courseMessage">تکایە چاوەڕێ بکە...</p>
+  <div class="course-grid" id="courseList"></div>
+  <div id="lessonsArea">
+    <h3 id="lessonsTitle">وانەکانی کۆرس</h3>
+    <p id="lessonMessage"></p>
+    <div id="lessonsList"></div>
   </div>
 </section>
 
@@ -209,12 +259,12 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 
     <div id="accountInfo">
       <p id="welcome"></p>
+      <p id="memberStatus"></p>
       <button id="logoutBtn" type="button">چوونەدەرەوە</button>
     </div>
   </div>
 </section>
 
-<!-- Admin dashboard: only approved admins can see it -->
 <section class="content" id="adminPanel">
   <div class="section-title">
     <h2>داشبۆردی بەڕێوەبەر</h2>
@@ -247,10 +297,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const menu = document.getElementById("menu");
 const links = document.getElementById("links");
 
-menu.addEventListener("click", () => {
-  links.classList.toggle("open");
-});
-
+menu.addEventListener("click", () => links.classList.toggle("open"));
 links.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => links.classList.remove("open"));
 });
@@ -281,7 +328,6 @@ function setMode(isSignup) {
   passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
   showMessage("");
 }
-
 loginTab.addEventListener("click", () => setMode(false));
 signupTab.addEventListener("click", () => setMode(true));
 
@@ -290,6 +336,8 @@ function showSignedOut() {
   document.getElementById("authBox").style.display = "block";
   document.getElementById("accountInfo").style.display = "none";
   document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("coursesSection").style.display = "none";
+  document.getElementById("lessonsArea").style.display = "none";
 }
 
 async function showAccount(session) {
@@ -302,11 +350,13 @@ async function showAccount(session) {
   document.getElementById("authBox").style.display = "none";
   document.getElementById("accountInfo").style.display = "block";
   document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("coursesSection").style.display = "none";
+  document.getElementById("lessonsArea").style.display = "none";
 
   document.getElementById("welcome").textContent =
     "بەخێربێیت بۆ TARGET POINT — " + session.user.email;
+  document.getElementById("memberStatus").textContent = "دۆخی هەژمار: چاوەڕوانی پشتڕاستکردنەوە...";
 
-  /* Read only the signed-in user's own role and status */
   const { data: profile, error } = await supabaseClient
     .from("profiles")
     .select("role,status")
@@ -315,18 +365,203 @@ async function showAccount(session) {
 
   if (currentUserId !== session.user.id) return;
 
-  if (error) {
-    console.error("Profile check:", error.message);
+  if (error || !profile) {
+    document.getElementById("memberStatus").textContent =
+      "نەتوانرا زانیاریی هەژمارەکەت بخوێندرێتەوە.";
     return;
   }
 
-  if (profile.role === "admin" && profile.status === "approved") {
+  if (profile.status !== "approved") {
+    document.getElementById("memberStatus").textContent =
+      "هەژمارەکەت هێشتا پەسەند نەکراوە. تکایە چاوەڕێی بەڕێوەبەر بکە.";
+    return;
+  }
+
+  document.getElementById("memberStatus").textContent =
+    "هەژمارەکەت پەسەندکراوە. بەخێربێیت.";
+
+  document.getElementById("coursesSection").style.display = "block";
+  await loadCourses();
+
+  if (currentUserId !== session.user.id) return;
+
+  if (profile.role === "admin") {
     document.getElementById("adminPanel").style.display = "block";
     await loadMembers();
   }
 }
 
-/* Admin member list is fetched through the protected database function */
+/* Courses */
+const courseList = document.getElementById("courseList");
+const courseMessage = document.getElementById("courseMessage");
+const lessonsArea = document.getElementById("lessonsArea");
+const lessonsList = document.getElementById("lessonsList");
+const lessonsTitle = document.getElementById("lessonsTitle");
+const lessonMessage = document.getElementById("lessonMessage");
+
+async function loadCourses() {
+  courseList.replaceChildren();
+  lessonsArea.style.display = "none";
+  courseMessage.textContent = "تکایە چاوەڕێ بکە...";
+
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .select("id,title,description,image_url")
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    courseMessage.textContent = "هەڵە لە وەرگرتنی کۆرسەکان: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    courseMessage.textContent = "لە ئێستادا هیچ کۆرسێکی بڵاوکراوە نییە.";
+    return;
+  }
+
+  courseMessage.textContent = "";
+
+  data.forEach(course => {
+    const card = document.createElement("article");
+    card.className = "course-card";
+
+    if (course.image_url) {
+      const img = document.createElement("img");
+      img.className = "course-image";
+      img.src = course.image_url;
+      img.alt = course.title || "Course";
+      img.loading = "lazy";
+      card.append(img);
+    }
+
+    const body = document.createElement("div");
+    body.className = "course-body";
+
+    const title = document.createElement("h3");
+    title.textContent = course.title || "کۆرس";
+
+    const description = document.createElement("p");
+    description.textContent = course.description || "زانیاری زیاتر بەم زووانە.";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "بینینی وانەکان";
+    button.addEventListener("click", () => loadLessons(course));
+
+    body.append(title, description, button);
+    card.append(body);
+    courseList.append(card);
+  });
+}
+
+function getVideoEmbed(url) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+
+    if (host === "youtu.be" || host.endsWith("youtube.com")) {
+      let id = "";
+
+      if (host === "youtu.be") {
+        id = parsed.pathname.split("/").filter(Boolean)[0] || "";
+      } else if (parsed.pathname === "/watch") {
+        id = parsed.searchParams.get("v") || "";
+      } else {
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        if (["embed", "shorts", "live"].includes(parts[0])) id = parts[1] || "";
+      }
+
+      if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+        return "https://www.youtube-nocookie.com/embed/" + id;
+      }
+    }
+
+    if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
+      const id = parsed.pathname.split("/").filter(Boolean).pop() || "";
+      if (/^\d+$/.test(id)) return "https://player.vimeo.com/video/" + id;
+    }
+  } catch (e) {}
+
+  return null;
+}
+
+async function loadLessons(course) {
+  lessonsArea.style.display = "block";
+  lessonsTitle.textContent = "وانەکانی: " + course.title;
+  lessonsList.replaceChildren();
+  lessonMessage.textContent = "تکایە چاوەڕێ بکە...";
+  lessonsArea.scrollIntoView({behavior:"smooth", block:"start"});
+
+  const { data, error } = await supabaseClient
+    .from("lessons")
+    .select("id,title,description,video_url,file_url,lesson_order")
+    .eq("course_id", course.id)
+    .eq("is_published", true)
+    .order("lesson_order", { ascending: true });
+
+  if (error) {
+    lessonMessage.textContent = "هەڵە لە وەرگرتنی وانەکان: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    lessonMessage.textContent = "هێشتا هیچ وانەیەکی بڵاوکراوە بۆ ئەم کۆرسە نییە.";
+    return;
+  }
+
+  lessonMessage.textContent = "";
+
+  data.forEach((lesson, index) => {
+    const item = document.createElement("article");
+    item.className = "lesson-item";
+
+    const title = document.createElement("h4");
+    title.textContent = (index + 1) + ". " + (lesson.title || "وانە");
+
+    const description = document.createElement("p");
+    description.textContent = lesson.description || "";
+
+    item.append(title, description);
+
+    if (lesson.video_url) {
+      const embedUrl = getVideoEmbed(lesson.video_url);
+
+      if (embedUrl) {
+        const frame = document.createElement("iframe");
+        frame.className = "video-frame";
+        frame.src = embedUrl;
+        frame.title = lesson.title || "Lesson video";
+        frame.loading = "lazy";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+        item.append(frame);
+      } else {
+        const videoLink = document.createElement("a");
+        videoLink.className = "video-link";
+        videoLink.href = lesson.video_url;
+        videoLink.target = "_blank";
+        videoLink.rel = "noopener noreferrer";
+        videoLink.textContent = "کردنەوەی ڤیدیۆ";
+        item.append(videoLink);
+      }
+    }
+
+    if (lesson.file_url) {
+      const fileLink = document.createElement("a");
+      fileLink.className = "video-link";
+      fileLink.href = lesson.file_url;
+      fileLink.target = "_blank";
+      fileLink.rel = "noopener noreferrer";
+      fileLink.textContent = "داگرتنی فایل / پەڕگە";
+      item.append(document.createElement("br"), fileLink);
+    }
+
+    lessonsList.append(item);
+  });
+}
+
+/* Admin member list */
 async function loadMembers() {
   const list = document.getElementById("membersList");
   const info = document.getElementById("adminMessage");
@@ -378,14 +613,15 @@ async function loadMembers() {
       const approve = document.createElement("button");
       approve.type = "button";
       approve.textContent = "پەسەندکردن";
-      approve.addEventListener("click", () =>
-        changeMemberStatus(member.id, "approved", approve, reject)
-      );
 
       const reject = document.createElement("button");
       reject.type = "button";
       reject.className = "reject";
       reject.textContent = "ڕەتکردنەوە";
+
+      approve.addEventListener("click", () =>
+        changeMemberStatus(member.id, "approved", approve, reject)
+      );
       reject.addEventListener("click", () =>
         changeMemberStatus(member.id, "rejected", approve, reject)
       );
@@ -408,10 +644,7 @@ async function changeMemberStatus(userId, status, approveButton, rejectButton) {
 
   const { error } = await supabaseClient.rpc(
     "admin_update_member_status",
-    {
-      p_user_id: userId,
-      p_status: status
-    }
+    { p_user_id: userId, p_status: status }
   );
 
   approveButton.disabled = false;
@@ -492,14 +725,13 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   }
 });
 
-/* Restore the existing login session */
+/* Restore session */
 async function checkSession() {
   const { data, error } = await supabaseClient.auth.getSession();
   if (!error && data.session) await showAccount(data.session);
 }
 checkSession();
 
-/* Handle login/logout changes without blocking the auth callback */
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   Promise.resolve().then(() => showAccount(session));
 });

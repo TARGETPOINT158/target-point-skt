@@ -33,10 +33,15 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 .vip-box h4{margin:0 0 8px;color:var(--gold)}
 .status-active{color:#7ed6a3}
 .status-expired,.status-cancelled{color:#ff9b9b}
+.signal-box{background:#080d17;border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0}
+.signal-buy{border-right:4px solid #25b879}
+.signal-sell{border-right:4px solid #e05252}
+.signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.signal-grid label{font-size:13px;color:var(--muted)}
+@media(max-width:500px){.signal-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header>
 <h2>TARGET POINT | ADMIN</h2>
 <button class="secondary" id="logoutBtn">چوونەدەرەوە</button>
@@ -61,6 +66,76 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <p class="small">دەتوانیت ئەندامێک پەسەند بکەیت و ماوەی ئەندامێتی VIP ـی بۆ دیاری بکەیت.</p>
 <button id="refreshMembers" class="secondary">نوێکردنەوەی لیست</button>
 <div id="membersList"></div>
+</section>
+
+<!-- SIGNAL MANAGEMENT -->
+<section class="card">
+<h2>بەڕێوەبردنی سیگناڵەکان</h2>
+<p class="small">سیگناڵەکان بە دەستی خۆت زیاد بکە و دۆخیان نوێ بکەرەوە.</p>
+
+<input type="hidden" id="signalId">
+
+<label>بازاڕ</label>
+<input id="signalSymbol" value="XAUUSD" placeholder="XAUUSD">
+
+<div class="signal-grid">
+<div>
+<label>جۆری سیگناڵ</label>
+<select id="signalDirection">
+<option value="BUY">BUY - کڕین</option>
+<option value="SELL">SELL - فرۆشتن</option>
+</select>
+</div>
+<div>
+<label>دۆخی سیگناڵ</label>
+<select id="signalStatus">
+<option value="active">چالاک</option>
+<option value="pending">چاوەڕوان</option>
+<option value="win">قازانج</option>
+<option value="loss">زیان</option>
+<option value="cancelled">هەڵوەشێنراوە</option>
+</select>
+</div>
+<div>
+<label>Entry - نرخی چوونەژوورەوە</label>
+<input id="signalEntry" type="number" step="any" placeholder="Entry">
+</div>
+<div>
+<label>Stop Loss</label>
+<input id="signalSL" type="number" step="any" placeholder="SL">
+</div>
+<div>
+<label>Take Profit 1</label>
+<input id="signalTP1" type="number" step="any" placeholder="TP1">
+</div>
+<div>
+<label>Take Profit 2</label>
+<input id="signalTP2" type="number" step="any" placeholder="TP2">
+</div>
+<div>
+<label>Take Profit 3</label>
+<input id="signalTP3" type="number" step="any" placeholder="TP3">
+</div>
+</div>
+
+<label>تێبینی (ئارەزوومەندانە)</label>
+<textarea id="signalNote" placeholder="تێبینی یان ڕوونکردنەوە..."></textarea>
+
+<label>بڵاوکردنەوە</label>
+<select id="signalPublished">
+<option value="true">بڵاوکردنەوە بۆ ئەندامان</option>
+<option value="false">شاراوە</option>
+</select>
+
+<div class="row">
+<button id="saveSignal">زیادکردنی سیگناڵ</button>
+<button id="cancelSignalEdit" class="secondary hidden">هەڵوەشاندنەوەی دەستکاری</button>
+</div>
+
+<hr>
+<h3>لیستی سیگناڵەکان</h3>
+<button id="refreshSignals" class="secondary">نوێکردنەوەی سیگناڵەکان</button>
+<div id="signalsList">چاوەڕێ بکە...</div>
 </section>
 
 <section class="card">
@@ -106,7 +181,6 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <button id="addLesson">زیادکردنی وانە</button>
 <button id="closeLesson" class="secondary">داخستن</button>
 </section>
-
 </div>
 </main>
 
@@ -127,7 +201,6 @@ function esc(v){
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
 function validURL(v){
  if(!v)return true;
  try{
@@ -135,7 +208,6 @@ function validURL(v){
   return u.protocol==="https:"||u.protocol==="http:";
  }catch{return false}
 }
-
 function dateText(v){
  return v?new Date(v).toLocaleDateString():"—";
 }
@@ -145,7 +217,6 @@ async function checkAdmin(){
  $("loginBox").classList.add("hidden");
 
  const {data:{session},error}=await db.auth.getSession();
-
  if(error||!session){
   $("loginBox").classList.remove("hidden");
   message("بۆ بەردەوامبوون بچۆ ژوورەوە.");
@@ -166,35 +237,29 @@ async function checkAdmin(){
   message("دەستگەیشتنت بۆ داشبۆردی ئەدمین ڕێگەپێدراو نییە.");
   return;
  }
-
  $("dashboard").classList.remove("hidden");
  message("بەخێربێیت بۆ داشبۆردی ئەدمین.");
 
  await loadMembers();
  await loadCourses();
+ await loadSignals();
 }
 
 $("loginBtn").addEventListener("click",async()=>{
  const email=$("email").value.trim();
  const password=$("password").value;
-
  if(!email||!password){
   message("ئیمەیڵ و وشەی نهێنی پڕبکەرەوە.");
   return;
  }
-
  $("loginBtn").disabled=true;
  message("چاوەڕێ بکە...");
-
  const {error}=await db.auth.signInWithPassword({email,password});
-
  $("loginBtn").disabled=false;
-
  if(error){
   message("هەڵە: "+error.message);
   return;
  }
-
  await checkAdmin();
 });
 
@@ -207,7 +272,6 @@ $("logoutBtn").addEventListener("click",async()=>{
 
 async function loadMembers(){
  $("membersList").textContent="چاوەڕێ بکە...";
-
  const [{data:members,error:me},{data:subs,error:se}]=await Promise.all([
   db.rpc("admin_list_members"),
   db.from("subscriptions")
@@ -219,12 +283,10 @@ async function loadMembers(){
   $("membersList").textContent="هەڵە لە هێنانی ئەندامەکان: "+me.message;
   return;
  }
-
  if(se){
   $("membersList").textContent="هەڵە لە هێنانی زانیاری VIP: "+se.message;
   return;
  }
-
  if(!members||!members.length){
   $("membersList").textContent="هیچ ئەندامێک نەدۆزرایەوە.";
   return;
@@ -233,38 +295,26 @@ async function loadMembers(){
  $("membersList").innerHTML=members.map(m=>{
   const s=(subs||[]).find(x=>x.user_id===m.id);
   const active=s&&s.status==="active"&&new Date(s.end_date)>new Date();
-
   return `
   <div class="item">
    <b>${esc(m.email||"بێ ئیمەیڵ")}</b>
    <div class="small">ڕۆڵ: ${esc(m.role)} | دۆخ: ${esc(m.status)}</div>
-
    <div class="row">
     <button data-user="${esc(m.id)}" data-status="approved">پەسەندکردن</button>
     <button class="secondary" data-user="${esc(m.id)}" data-status="pending">چاوەڕوان</button>
     <button class="danger" data-user="${esc(m.id)}" data-status="rejected">ڕەتکردنەوە</button>
    </div>
-
    <div class="vip-box">
     <h4>ئەندامێتی VIP</h4>
-
     ${s?`
-     <div class="small">
-      پلانی دواهەم: ${esc(s.plan_name)}
-      | ماوە: ${esc(s.duration_days)} ڕۆژ
-     </div>
-     <div class="small">
-      دۆخ:
+     <div class="small">پلانی دواهەم: ${esc(s.plan_name)} | ماوە: ${esc(s.duration_days)} ڕۆژ</div>
+     <div class="small">دۆخ:
       <span class="${active?"status-active":(s.status==="cancelled"?"status-cancelled":"status-expired")}">
        ${active?"چالاک":(s.status==="cancelled"?"هەڵوەشێنراوە":"بەسەرچوو")}
       </span>
      </div>
-     <div class="small">
-      دەستپێک: ${dateText(s.start_date)}
-      | کۆتایی: ${dateText(s.end_date)}
-     </div>
+     <div class="small">دەستپێک: ${dateText(s.start_date)} | کۆتایی: ${dateText(s.end_date)}</div>
     `:`<div class="small">هیچ پلانی VIP نییە.</div>`}
-
     <label class="small">ماوەی VIP</label>
     <select data-days="${esc(m.id)}">
      <option value="30">٣٠ ڕۆژ</option>
@@ -272,7 +322,6 @@ async function loadMembers(){
      <option value="180">١٨٠ ڕۆژ</option>
      <option value="365">١ ساڵ</option>
     </select>
-
     <button data-vip="${esc(m.id)}">چالاککردنی VIP</button>
    </div>
   </div>`;
@@ -281,7 +330,6 @@ async function loadMembers(){
  $("membersList").querySelectorAll("button[data-user]").forEach(b=>{
   b.addEventListener("click",()=>updateMember(b.dataset.user,b.dataset.status));
  });
-
  $("membersList").querySelectorAll("button[data-vip]").forEach(b=>{
   b.addEventListener("click",()=>assignVip(b.dataset.vip));
  });
@@ -289,19 +337,14 @@ async function loadMembers(){
 
 async function updateMember(id,status){
  if(!confirm("دڵنیایت لە گۆڕینی دۆخی ئەم ئەندامە؟"))return;
-
  message("دۆخی ئەندامەکە دەگۆڕدرێت...");
-
  const {data,error}=await db.rpc("admin_update_member_status",{
-  p_user_id:id,
-  p_status:status
+  p_user_id:id,p_status:status
  });
-
  if(error){
   message("هەڵە: "+error.message);
   return;
  }
-
  message(data?"دۆخی ئەندامەکە گۆڕدرا.":"هیچ گۆڕانکارییەک نەکرا.");
  await loadMembers();
 }
@@ -310,28 +353,179 @@ async function assignVip(userId){
  const days=Number(
   $("membersList").querySelector(`[data-days="${CSS.escape(userId)}"]`)?.value||30
  );
-
  if(![30,90,180,365].includes(days)){
   message("ماوەی هەڵبژێردراو دروست نییە.");
   return;
  }
-
  if(!confirm(`دڵنیایت پلانی VIP بۆ ئەم ئەندامە بۆ ${days} ڕۆژ چالاک بکەیت؟`))return;
-
  message("ئەندامێتی VIP زیاد دەکرێت...");
-
  const {data,error}=await db.rpc("admin_assign_vip",{
-  p_user_id:userId,
-  p_duration_days:days
+  p_user_id:userId,p_duration_days:days
  });
-
  if(error){
   message("هەڵە لە چالاککردنی VIP: "+error.message);
   return;
  }
-
  message("ئەندامێتی VIP بە سەرکەوتوویی تۆمارکرا. ژمارەی تۆمار: "+data);
  await loadMembers();
+}
+
+/* SIGNALS */
+
+function clearSignalForm(){
+ $("signalId").value="";
+ $("signalSymbol").value="XAUUSD";
+ $("signalDirection").value="BUY";
+ $("signalStatus").value="active";
+ $("signalEntry").value="";
+ $("signalSL").value="";
+ $("signalTP1").value="";
+ $("signalTP2").value="";
+ $("signalTP3").value="";
+ $("signalNote").value="";
+ $("signalPublished").value="true";
+ $("saveSignal").textContent="زیادکردنی سیگناڵ";
+ $("cancelSignalEdit").classList.add("hidden");
+}
+
+$("cancelSignalEdit").addEventListener("click",clearSignalForm);
+
+$("saveSignal").addEventListener("click",async()=>{
+ const id=$("signalId").value;
+ const symbol=$("signalSymbol").value.trim().toUpperCase();
+ const direction=$("signalDirection").value;
+ const status=$("signalStatus").value;
+ const entry=Number($("signalEntry").value);
+ const sl=Number($("signalSL").value);
+ const tp1=$("signalTP1").value;
+ const tp2=$("signalTP2").value;
+ const tp3=$("signalTP3").value;
+
+ if(!symbol||!$("signalEntry").value||!$("signalSL").value||
+    !Number.isFinite(entry)||!Number.isFinite(sl)){
+  message("تکایە بازاڕ و نرخی Entry و Stop Loss بە دروستی پڕبکەرەوە.");
+  return;
+ }
+
+ const optionalNumber=v=>v===""?null:Number(v);
+ if([tp1,tp2,tp3].some(v=>v!==""&&!Number.isFinite(Number(v)))){
+  message("نرخی TP دروست نییە.");
+  return;
+ }
+
+ const payload={
+  symbol,direction,status,
+  entry_price:entry,
+  stop_loss:sl,
+  take_profit_1:optionalNumber(tp1),
+  take_profit_2:optionalNumber(tp2),
+  take_profit_3:optionalNumber(tp3),
+  note:$("signalNote").value.trim()||null,
+  is_published:$("signalPublished").value==="true"
+ };
+
+ $("saveSignal").disabled=true;
+ message(id?"سیگناڵەکە نوێ دەکرێتەوە...":"سیگناڵەکە زیاد دەکرێت...");
+
+ let result;
+ if(id){
+  result=await db.from("trading_signals")
+   .update({...payload,updated_at:new Date().toISOString()})
+   .eq("id",id);
+ }else{
+  const {data:{user}}=await db.auth.getUser();
+  result=await db.from("trading_signals")
+   .insert({...payload,created_by:user.id});
+ }
+ $("saveSignal").disabled=false;
+
+ if(result.error){
+  message("هەڵە لە تۆمارکردنی سیگناڵ: "+result.error.message);
+  return;
+ }
+ message(id?"سیگناڵەکە نوێکرایەوە.":"سیگناڵەکە بە سەرکەوتوویی زیادکرا.");
+ clearSignalForm();
+ await loadSignals();
+});
+
+async function loadSignals(){
+ $("signalsList").textContent="چاوەڕێ بکە...";
+ const {data,error}=await db.from("trading_signals")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  $("signalsList").textContent="هەڵە لە هێنانی سیگناڵەکان: "+error.message;
+  return;
+ }
+ if(!data||!data.length){
+  $("signalsList").textContent="هێشتا هیچ سیگناڵێک زیاد نەکراوە.";
+  return;
+ }
+
+ const statusNames={
+  pending:"چاوەڕوان",
+  active:"چالاک",
+  win:"قازانج",
+  loss:"زیان",
+  cancelled:"هەڵوەشێنراوە"
+ };
+
+ $("signalsList").innerHTML=data.map(s=>`
+  <div class="signal-box ${s.direction==="BUY"?"signal-buy":"signal-sell"}">
+   <h3>${esc(s.symbol)} — ${s.direction==="BUY"?"BUY 🟢":"SELL 🔴"}</h3>
+   <div class="small">دۆخ: ${statusNames[s.status]||esc(s.status)} | ${s.is_published?"بڵاوکراوەتەوە":"شاراوە"}</div>
+   <p>
+    Entry: <b>${esc(s.entry_price)}</b><br>
+    Stop Loss: <b>${esc(s.stop_loss)}</b><br>
+    TP1: <b>${esc(s.take_profit_1??"—")}</b><br>
+    TP2: <b>${esc(s.take_profit_2??"—")}</b><br>
+    TP3: <b>${esc(s.take_profit_3??"—")}</b>
+   </p>
+   ${s.note?`<div class="small">تێبینی: ${esc(s.note)}</div>`:""}
+   <div class="small">کاتی زیادکردن: ${dateText(s.created_at)}</div>
+   <div class="row">
+    <button data-edit-signal="${esc(s.id)}">دەستکاری</button>
+    <button class="danger" data-delete-signal="${esc(s.id)}">سڕینەوە</button>
+   </div>
+  </div>
+ `).join("");
+
+ $("signalsList").querySelectorAll("[data-edit-signal]").forEach(b=>{
+  b.addEventListener("click",()=>{
+   const s=data.find(x=>x.id===b.dataset.editSignal);
+   if(!s)return;
+   $("signalId").value=s.id;
+   $("signalSymbol").value=s.symbol||"XAUUSD";
+   $("signalDirection").value=s.direction;
+   $("signalStatus").value=s.status;
+   $("signalEntry").value=s.entry_price;
+   $("signalSL").value=s.stop_loss;
+   $("signalTP1").value=s.take_profit_1??"";
+   $("signalTP2").value=s.take_profit_2??"";
+   $("signalTP3").value=s.take_profit_3??"";
+   $("signalNote").value=s.note||"";
+   $("signalPublished").value=String(s.is_published);
+   $("saveSignal").textContent="پاشەکەوتکردنی گۆڕانکاری";
+   $("cancelSignalEdit").classList.remove("hidden");
+   $("signalId").scrollIntoView({behavior:"smooth"});
+  });
+ });
+
+ $("signalsList").querySelectorAll("[data-delete-signal]").forEach(b=>{
+  b.addEventListener("click",async()=>{
+   if(!confirm("دڵنیایت لە سڕینەوەی ئەم سیگناڵە؟"))return;
+   message("سیگناڵەکە دەسڕدرێتەوە...");
+   const {error}=await db.from("trading_signals")
+    .delete().eq("id",b.dataset.deleteSignal);
+   if(error){
+    message("هەڵە لە سڕینەوە: "+error.message);
+    return;
+   }
+   message("سیگناڵەکە سڕایەوە.");
+   await loadSignals();
+  });
+ });
 }
 
 /* COURSES */
@@ -340,63 +534,50 @@ $("addCourse").addEventListener("click",async()=>{
  const title=$("courseTitle").value.trim();
  const description=$("courseDescription").value.trim();
  const imageUrl=$("courseImage").value.trim();
-
  if(!title){
   message("ناوی کۆرس بنووسە.");
   return;
  }
-
  if(!validURL(imageUrl)){
   message("لینکی وێنە دروست نییە.");
   return;
  }
-
  $("addCourse").disabled=true;
  message("کۆرسەکە زیاد دەکرێت...");
-
  const {error}=await db.from("courses").insert({
   title,
   description:description||null,
   image_url:imageUrl||null,
   is_published:$("coursePublished").value==="true"
  });
-
  $("addCourse").disabled=false;
-
  if(error){
   message("هەڵە لە زیادکردنی کۆرس: "+error.message);
   return;
  }
-
  message("کۆرسەکە بە سەرکەوتوویی زیادکرا.");
  $("courseTitle").value="";
  $("courseDescription").value="";
  $("courseImage").value="";
-
  await loadCourses();
 });
 
 async function loadCourses(){
  $("coursesList").textContent="چاوەڕێ بکە...";
-
  const {data:courses,error}=await db.from("courses")
   .select("id,title,description,is_published,created_at")
   .order("created_at",{ascending:false});
-
  if(error){
   $("coursesList").textContent="هەڵە لە هێنانی کۆرسەکان: "+error.message;
   return;
  }
-
  if(!courses||!courses.length){
   $("coursesList").textContent="هێشتا هیچ کۆرسێک زیاد نەکراوە.";
   return;
  }
-
  const {data:lessons,error:le}=await db.from("lessons")
   .select("id,course_id,title,description,is_published,lesson_order")
   .order("lesson_order",{ascending:true});
-
  if(le){
   $("coursesList").textContent="هەڵە لە هێنانی وانەکان: "+le.message;
   return;
@@ -404,15 +585,12 @@ async function loadCourses(){
 
  $("coursesList").innerHTML=courses.map(c=>{
   const ls=(lessons||[]).filter(l=>l.course_id===c.id);
-
   return `
   <div class="item">
    <h3>${esc(c.title)}</h3>
    <div class="small">${c.is_published?"بڵاوکراوەتەوە":"بڵاونەکراوەتەوە"}</div>
    <p>${esc(c.description||"")}</p>
-
    <h3>وانەکانی ئەم کۆرسە</h3>
-
    ${ls.length?ls.map(l=>`
     <div class="lesson-item">
      <b>${Number(l.lesson_order)||1}. ${esc(l.title)}</b>
@@ -420,13 +598,10 @@ async function loadCourses(){
      <div class="small">${esc(l.description||"")}</div>
     </div>
    `).join(""):'<div class="small">هێشتا وانەیەک زیاد نەکراوە.</div>'}
-
    <hr>
-
    <button data-course="${esc(c.id)}" data-published="${!c.is_published}">
     ${c.is_published?"شارندنەوە":"بڵاوکردنەوە"}
    </button>
-
    <button class="secondary" data-lesson="${esc(c.id)}" data-title="${esc(c.title)}">
     زیادکردنی وانە
    </button>
@@ -436,7 +611,6 @@ async function loadCourses(){
  $("coursesList").querySelectorAll("[data-course]").forEach(b=>{
   b.addEventListener("click",()=>toggleCourse(b.dataset.course,b.dataset.published==="true"));
  });
-
  $("coursesList").querySelectorAll("[data-lesson]").forEach(b=>{
   b.addEventListener("click",()=>{
    selectedCourseId=b.dataset.lesson;
@@ -449,14 +623,11 @@ async function loadCourses(){
 
 async function toggleCourse(id,published){
  const {error}=await db.from("courses")
-  .update({is_published:published})
-  .eq("id",id);
-
+  .update({is_published:published}).eq("id",id);
  if(error){
   message("هەڵە: "+error.message);
   return;
  }
-
  message("دۆخی کۆرسەکە نوێکرایەوە.");
  await loadCourses();
 }
@@ -468,24 +639,19 @@ $("addLesson").addEventListener("click",async()=>{
   message("سەرەتا کۆرسێک هەڵبژێرە.");
   return;
  }
-
  const title=$("lessonTitle").value.trim();
  const videoUrl=$("lessonVideo").value.trim();
  const fileUrl=$("lessonFile").value.trim();
-
  if(!title){
   message("ناوی وانە بنووسە.");
   return;
  }
-
  if(!validURL(videoUrl)||!validURL(fileUrl)){
   message("لینکی ڤیدیۆ یان فایل دروست نییە.");
   return;
  }
-
  $("addLesson").disabled=true;
  message("وانەکە زیاد دەکرێت...");
-
  const {error}=await db.from("lessons").insert({
   course_id:selectedCourseId,
   title,
@@ -495,22 +661,17 @@ $("addLesson").addEventListener("click",async()=>{
   lesson_order:Math.max(1,Number($("lessonOrder").value)||1),
   is_published:$("lessonPublished").value==="true"
  });
-
  $("addLesson").disabled=false;
-
  if(error){
   message("هەڵە لە زیادکردنی وانە: "+error.message);
   return;
  }
-
  message("وانەکە بە سەرکەوتوویی زیادکرا.");
-
  $("lessonTitle").value="";
  $("lessonDescription").value="";
  $("lessonVideo").value="";
  $("lessonFile").value="";
  $("lessonOrder").value="1";
-
  await loadCourses();
 });
 
@@ -521,6 +682,7 @@ $("closeLesson").addEventListener("click",()=>{
 
 $("refreshMembers").addEventListener("click",loadMembers);
 $("refreshCourses").addEventListener("click",loadCourses);
+$("refreshSignals").addEventListener("click",loadSignals);
 
 db.auth.onAuthStateChange((event)=>{
  if(event==="SIGNED_OUT"){

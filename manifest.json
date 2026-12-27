@@ -1,0 +1,28 @@
+{
+  "id": "/target-point-skt/",
+  "name": "TARGET POINT (SKT)",
+  "short_name": "TARGET POINT",
+  "description": "پلاتفۆرمی فێربوون و شیکردنەوەی بازاڕی دارایی بە زمانی کوردی",
+  "lang": "ku",
+  "dir": "rtl",
+  "start_url": "/target-point-skt/",
+  "scope": "/target-point-skt/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./target-point-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./target-point-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

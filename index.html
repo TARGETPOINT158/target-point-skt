@@ -109,6 +109,12 @@ section.content{max-width:1120px;margin:auto;padding:58px 22px}
 .member-actions button{padding:8px 14px;border:0;border-radius:7px;background:var(--gold);color:#111;font-weight:bold}
 .member-actions button.reject{background:#8b3434;color:white}
 #adminMessage,.status-message{color:var(--gold);margin:12px 0;text-align:center}
+.vip-admin-tools{margin-top:13px;padding:13px;background:#111927;border:1px solid #80652e;border-radius:10px}
+.vip-admin-tools label{display:block;color:var(--light);font-size:13px;margin-bottom:7px}
+.vip-admin-tools select{width:100%;padding:10px;background:#090e18;color:#fff;border:1px solid var(--border);border-radius:8px;font:inherit}
+.vip-admin-tools button{margin-top:9px;width:100%;padding:10px;border:0;border-radius:8px;background:linear-gradient(120deg,#b88b36,#f1d58a);color:#111;font-weight:bold}
+.vip-admin-tools button:disabled{opacity:.55}
+.vip-admin-result{font-size:13px;margin-top:8px;color:var(--light);overflow-wrap:anywhere}
 .contact{text-align:center}.contact a{color:var(--gold);direction:ltr;display:inline-block}
 footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted);background:#0d1420;font-size:13px;direction:ltr}
 @media(max-width:700px){
@@ -305,10 +311,15 @@ function formatDate(value){
 async function loadMyVIP(uid,version){
  $("vipDetails").style.display="none";
  $("vipMessage").textContent="تکایە چاوەڕێ بکە...";
+ const now=new Date().toISOString();
+ // تەنها پلانی چالاک و نەبەسەرچوو پیشان دەدرێت؛ پلانی کۆن نابێت پلانی نوێ بشارێتەوە.
  const {data,error}=await supabaseClient
   .from("member_subscriptions")
   .select("plan_name,starts_at,ends_at,status")
   .eq("user_id",uid)
+  .eq("status","active")
+  .lte("starts_at",now)
+  .gt("ends_at",now)
   .order("ends_at",{ascending:false})
   .limit(1)
   .maybeSingle();
@@ -316,18 +327,18 @@ async function loadMyVIP(uid,version){
  if(version!==requestVersion||currentUserId!==uid)return;
  if(error){
   console.error("VIP loading error:",error);
-  $("vipMessage").textContent="نەتوانرا زانیاریی ئەندامێتی VIP بخوێندرێتەوە. تکایە دواتر هەوڵ بدەرەوە.";
+  $("vipMessage").textContent="نەتوانرا زانیاریی ئەندامێتی VIP بخوێندرێتەوە: "+error.message;
   return;
  }
  if(!data){
-  $("vipMessage").textContent="هیچ پلانی VIP بۆ هەژمارەکەت تۆمار نەکراوە.";
+  $("vipMessage").textContent="هیچ پلانی VIP ـی چالاک بۆ هەژمارەکەت نییە. ئەگەر بەڕێوەبەر پلانی بۆ داناوە، تکایە نوێکردنەوە بکە یان پەیوەندی بە بەڕێوەبەرەوە بکە.";
   return;
  }
 
  const endDate=data.ends_at?new Date(data.ends_at):null;
  const validEnd=endDate&&!Number.isNaN(endDate.getTime());
  const remaining=validEnd?Math.ceil((endDate.getTime()-Date.now())/86400000):null;
- const isExpired=(String(data.status||"").toLowerCase()==="expired")||(remaining!==null&&remaining<=0);
+ const isExpired=!validEnd||remaining<=0||String(data.status||"").toLowerCase()!=="active";
 
  $("vipPlan").textContent=data.plan_name||"پلانی VIP";
  $("vipStart").textContent=formatDate(data.starts_at);
@@ -821,6 +832,24 @@ async function loadMembers(){
   card.append(email,status,role,created);
 
   if(member.role!=="admin"){
+   const vipTools=document.createElement("div");
+   vipTools.className="vip-admin-tools";
+   const vipLabel=document.createElement("label");
+   vipLabel.textContent="چالاککردنی ئەندامێتی VIP";
+   const vipSelect=document.createElement("select");
+   vipSelect.setAttribute("aria-label","ماوەی پلانی VIP");
+   [[30,"VIP — ٣٠ ڕۆژ"],[90,"VIP — ٩٠ ڕۆژ"],[180,"VIP — ١٨٠ ڕۆژ"],[365,"VIP — ٣٦٥ ڕۆژ"]].forEach(([days,label])=>{
+    const option=document.createElement("option");
+    option.value=String(days);option.textContent=label;vipSelect.append(option);
+   });
+   const vipButton=document.createElement("button");
+   vipButton.type="button";vipButton.textContent="چالاککردنی VIP";
+   const vipResult=document.createElement("p");
+   vipResult.className="vip-admin-result";vipResult.setAttribute("role","status");
+   vipButton.addEventListener("click",()=>assignMemberVIP(member.id,Number(vipSelect.value),vipButton,vipResult));
+   vipTools.append(vipLabel,vipSelect,vipButton,vipResult);
+   card.append(vipTools);
+
    const actions=document.createElement("div");
    actions.className="member-actions";
 
@@ -840,6 +869,28 @@ async function loadMembers(){
 
   list.append(card);
  });
+}
+
+async function assignMemberVIP(userId,days,button,result){
+ if(!currentUserId||!userId||![30,90,180,365].includes(days))return;
+ const confirmed=window.confirm("دڵنیایت لە چالاککردنی پلانی VIP بۆ ئەم ئەندامە بۆ "+days+" ڕۆژ؟");
+ if(!confirmed)return;
+ button.disabled=true;
+ result.textContent="تکایە چاوەڕێ بکە...";
+ const startsAt=new Date();
+ const endsAt=new Date(startsAt.getTime()+days*24*60*60*1000);
+ // بە RPC ـی پارێزراو تۆمار دەکەین؛ پێویستە SQL ـی هاوتای ئەم RPC ـەش لە Supabase جێبەجێ بکرێت.
+ const {error}=await supabaseClient.rpc("admin_assign_member_vip",{
+  p_user_id:userId,
+  p_days:days
+ });
+ button.disabled=false;
+ if(error){
+  console.error("VIP assignment error:",error);
+  result.textContent="نەکرا چالاک بکرێت: "+error.message+". پێویستە ڕێگەپێدانی INSERT لە RLS بۆ بەڕێوەبەر هەبێت.";
+  return;
+ }
+ result.textContent="VIP چالاک کرا بۆ "+days+" ڕۆژ. کۆتایی: "+formatDate(endsAt.toISOString());
 }
 
 async function changeMemberStatus(userId,status,a,b){
